@@ -53,32 +53,46 @@
       <div class="views">
         <a href="#lab" class="view" data-go="lab">
           <div class="view-pane pane-lab">
-            <svg class="cover cover-lab" viewBox="10 22 300 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <svg class="cover cover-lab" viewBox="0 8 290 186" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
             <defs>
               <radialGradient id="led-glow"><stop offset="0" stop-color="#ff5a3c" stop-opacity=".75"/><stop offset="1" stop-color="#ff5a3c" stop-opacity="0"/></radialGradient>
             </defs>
-            <circle class="c-glow" cx="262" cy="96" r="34" fill="url(#led-glow)" />
+            <circle class="c-glow" cx="218" cy="72" r="30" fill="url(#led-glow)" />
             <!-- wires -->
-            <path class="c-wire" d="M70 92 V50 H112 M142 50 H180 M232 50 H262 V84 M262 108 V152 H70 V102" />
-            <!-- current path (shown on hover) -->
-            <path class="c-path" d="M70 92 V50 H112 H142 H180 H232 H262 V84 V108 V152 H70 V102" />
-            <path class="c-flow" d="M70 92 V50 H112 H142 H180 H232 H262 V84 V108 V152 H70 V102" />
+            <path class="c-wire" d="M30 98 V30 H55 M85 30 H218 V38 M218 58 V64 M218 80 V100 L200 111 M200 129 L218 140 V178 H30 V108" />
+            <path class="c-wire" d="M110 30 V100 M110 106 V178 M150 30 V55 M150 85 V120 H200 M170 120 V140 M170 165 V178" />
+            <!-- current paths -->
+            <path class="c-path c-path-c" d="M30 98 V30 H218 V100 L200 111 V129 L218 140 V178 H30 V108" />
+            <path class="c-path c-path-b" d="M150 30 V120 H200 M170 120 V178" />
+            <path class="c-flow c-flow-b" d="M150 30 V120 H200 V129 L218 140 V178" />
+            <path class="c-flow c-flow-b" d="M170 120 V178" />
+            <path class="c-flow c-flow-c" d="M30 98 V30 H218 V100 L200 111 V129 L218 140 V178 H30 V108" />
+            <!-- junctions -->
+            <g class="c-dots"><circle cx="110" cy="30" r="2.4"/><circle cx="150" cy="30" r="2.4"/><circle cx="110" cy="178" r="2.4"/><circle cx="170" cy="178" r="2.4"/><circle cx="170" cy="120" r="2.4"/></g>
             <!-- BT1 -->
-            <path class="c-part" d="M56 92 H84 M62 102 H78" />
-            <text class="c-sign" x="88" y="90">+</text>
-            <text class="c-ref" x="20" y="96">BT1</text><text class="c-val" x="20" y="108">9V</text>
+            <path class="c-part" d="M18 98 H42 M23 108 H37" /><text class="c-sign" x="8" y="96">+</text>
+            <text class="c-ref" x="48" y="101">BT1</text><text class="c-val" x="48" y="112">9V</text>
             <!-- SW1 -->
-            <circle class="c-term" cx="112" cy="50" r="2.6" /><circle class="c-term" cx="142" cy="50" r="2.6" />
-            <path class="c-lever" d="M112 50 L141 50" />
-            <text class="c-ref" x="118" y="34">SW1</text>
-            <!-- R1 -->
-            <rect class="c-body" x="180" y="43" width="52" height="14" />
-            <text class="c-ref" x="194" y="36">R1</text><text class="c-val" x="190" y="72">330Ω</text>
-            <!-- D1 -->
-            <path class="c-led" d="M250 84 H274 L262 104 Z" /><path class="c-part" d="M250 106 H274" />
-            <path class="c-part c-rays" d="M278 90 l9 -7 m-4 0 h4 v4 M278 99 l9 -7 m-4 0 h4 v4" />
-            <text class="c-ref" x="280" y="122">D1</text><text class="c-val" x="280" y="134">RED</text>
-            <circle class="c-node" cx="70" cy="50" r="0" />
+            <circle class="c-term" cx="55" cy="30" r="2.4" /><circle class="c-term" cx="85" cy="30" r="2.4" />
+            <path class="c-lever" d="M55 30 L84 30" /><text class="c-ref" x="60" y="18">SW1</text>
+            <!-- C1 -->
+            <path class="c-part" d="M100 100 H120 M100 106 H120" />
+            <text class="c-ref" x="124" y="101">C1</text><text class="c-val" x="124" y="112">100n</text>
+            <!-- R1, R3 -->
+            <rect class="c-body" x="144" y="55" width="12" height="30" />
+            <text class="c-ref" x="160" y="68">R1</text><text class="c-val" x="160" y="79">10k</text>
+            <rect class="c-body" x="164" y="140" width="12" height="25" />
+            <text class="c-ref" x="180" y="158">R3</text><text class="c-val" x="180" y="169">100k</text>
+            <!-- Q1 -->
+            <circle class="c-q" cx="208" cy="120" r="19" />
+            <path class="c-part" d="M200 105 V135" /><path class="c-part" d="M218 140 l-8 -1 4 -5 z" />
+            <text class="c-ref" x="232" y="118">Q1</text><text class="c-val" x="232" y="129">BC547</text>
+            <!-- R2, D1 -->
+            <rect class="c-body" x="212" y="38" width="12" height="20" />
+            <text class="c-ref" x="230" y="47">R2</text><text class="c-val" x="230" y="58">330Ω</text>
+            <path class="c-led" d="M207 64 H229 L218 80 Z" /><path class="c-part" d="M207 80 H229" />
+            <path class="c-part c-rays" d="M205 70 l-9 -6 m4 0 h-4 v4 M205 77 l-9 -6 m4 0 h-4 v4" />
+            <text class="c-ref" x="230" y="76">D1</text>
           </svg>
           </div>
           <div class="view-cap">
@@ -90,22 +104,48 @@
 
         <a href="#gallery" class="view" data-go="gallery">
           <div class="view-pane pane-gallery">
-            <svg class="cover cover-gallery" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <svg class="cover cover-gallery" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
             <defs>
-              <radialGradient id="ap-scene" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffe2b0"/><stop offset=".35" stop-color="#e58a4a"/><stop offset=".75" stop-color="#7a2a18"/><stop offset="1" stop-color="#2a0f0a"/></radialGradient>
-              <radialGradient id="ap-glass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></radialGradient>
-              <clipPath id="ap-clip"><circle cx="160" cy="100" r="66" /></clipPath>
+              <linearGradient id="lcd-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27304f"/><stop offset=".45" stop-color="#8a4f63"/><stop offset=".72" stop-color="#e48a5c"/><stop offset=".85" stop-color="#f6c27a"/></linearGradient>
+              <radialGradient id="lcd-sun"><stop offset="0" stop-color="#fff1cf"/><stop offset=".35" stop-color="#ffd99a" stop-opacity=".9"/><stop offset="1" stop-color="#f6a35f" stop-opacity="0"/></radialGradient>
+              <clipPath id="lcd-clip"><rect x="34" y="34" width="216" height="134" rx="3" /></clipPath>
             </defs>
-            <circle class="ap-barrel" cx="160" cy="100" r="86" />
-            <g class="ap-ticks"><path d="M250.0 100.0 L254.0 100.0" /><path d="M248.6 115.6 L252.6 116.3" /><path d="M244.6 130.8 L248.3 132.1" /><path d="M237.9 145.0 L241.4 147.0" /><path d="M228.9 157.9 L232.0 160.4" /><path d="M217.9 168.9 L220.4 172.0" /><path d="M205.0 177.9 L207.0 181.4" /><path d="M190.8 184.6 L192.1 188.3" /><path d="M175.6 188.6 L176.3 192.6" /><path d="M160.0 190.0 L160.0 194.0" /><path d="M144.4 188.6 L143.7 192.6" /><path d="M129.2 184.6 L127.9 188.3" /><path d="M115.0 177.9 L113.0 181.4" /><path d="M102.1 168.9 L99.6 172.0" /><path d="M91.1 157.9 L88.0 160.4" /><path d="M82.1 145.0 L78.6 147.0" /><path d="M75.4 130.8 L71.7 132.1" /><path d="M71.4 115.6 L67.4 116.3" /><path d="M70.0 100.0 L66.0 100.0" /><path d="M71.4 84.4 L67.4 83.7" /><path d="M75.4 69.2 L71.7 67.9" /><path d="M82.1 55.0 L78.6 53.0" /><path d="M91.1 42.1 L88.0 39.6" /><path d="M102.1 31.1 L99.6 28.0" /><path d="M115.0 22.1 L113.0 18.6" /><path d="M129.2 15.4 L127.9 11.7" /><path d="M144.4 11.4 L143.7 7.4" /><path d="M160.0 10.0 L160.0 6.0" /><path d="M175.6 11.4 L176.3 7.4" /><path d="M190.8 15.4 L192.1 11.7" /><path d="M205.0 22.1 L207.0 18.6" /><path d="M217.9 31.1 L220.4 28.0" /><path d="M228.9 42.1 L232.0 39.6" /><path d="M237.9 55.0 L241.4 53.0" /><path d="M244.6 69.2 L248.3 67.9" /><path d="M248.6 84.4 L252.6 83.7" /></g>
-            <circle class="ap-ring" cx="160" cy="100" r="74" />
-            <g clip-path="url(#ap-clip)">
-              <circle cx="160" cy="100" r="66" fill="url(#ap-scene)" />
-              <g class="ap-blades"><path class="blade" style="--a:0.00deg" d="M20 100 L300 100 L300 260 L20 260 Z" /><path class="blade" style="--a:51.43deg" d="M20 100 L300 100 L300 260 L20 260 Z" /><path class="blade" style="--a:102.86deg" d="M20 100 L300 100 L300 260 L20 260 Z" /><path class="blade" style="--a:154.29deg" d="M20 100 L300 100 L300 260 L20 260 Z" /><path class="blade" style="--a:205.71deg" d="M20 100 L300 100 L300 260 L20 260 Z" /><path class="blade" style="--a:257.14deg" d="M20 100 L300 100 L300 260 L20 260 Z" /><path class="blade" style="--a:308.57deg" d="M20 100 L300 100 L300 260 L20 260 Z" /></g>
-              <circle cx="160" cy="100" r="66" fill="url(#ap-glass)" />
+            <!-- camera back -->
+            <rect class="cam-body" x="12" y="16" width="296" height="170" rx="14" />
+            <rect class="cam-bezel" x="28" y="28" width="228" height="146" rx="6" />
+            <circle class="cam-btn" cx="282" cy="56" r="7" /><circle class="cam-btn" cx="282" cy="82" r="5" />
+            <circle class="cam-dial" cx="282" cy="124" r="15" /><circle class="cam-btn" cx="282" cy="124" r="6" />
+            <circle class="cam-btn" cx="282" cy="160" r="5" />
+            <!-- live view -->
+            <g clip-path="url(#lcd-clip)">
+              <g class="lcd-scene">
+                <rect x="34" y="34" width="216" height="134" fill="url(#lcd-sky)" />
+                <circle cx="176" cy="108" r="40" fill="url(#lcd-sun)" /><circle cx="176" cy="114" r="9" fill="#fff0cc" />
+                <path fill="#b97a76" d="M34 170 L34 126 62 114 88 120 118 104 150 116 178 110 214 120 250 108 286 116 L286 170 Z" />
+                <path fill="#6e4256" d="M34 170 L34 137 70 127 104 135 136 121 168 133 206 125 238 135 286 127 L286 170 Z" />
+                <path fill="#4a2c40" d="M34 170 L34 148 58 140 96 150 132 138 170 148 204 140 244 150 286 142 L286 170 Z" />
+                <path fill="#2a1a28" d="M34 170 L34 160 80 152 120 160 160 154 204 162 250 154 286 158 L286 170 Z" />
+              </g>
+              <g class="lcd-grid"><path d="M106 34 V168 M178 34 V168 M34 78.7 H250 M34 123.3 H250" /></g>
+              <!-- settings down the side -->
+              <rect class="lcd-strip" x="34" y="34" width="44" height="134" />
+              <g class="lcd-hud">
+                <text x="40" y="50" class="hud-mode">M</text>
+                <text x="40" y="70">1/250</text>
+                <text x="40" y="86">F8.0</text>
+                <text x="40" y="102">ISO 100</text>
+                <text x="40" y="118">±0.0</text>
+                <text x="40" y="134">AWB</text>
+                <text x="40" y="160" class="hud-dim">RAW</text>
+              </g>
+              <g class="lcd-top">
+                <rect x="230" y="40" width="13" height="7" rx="1" /><rect x="243" y="42" width="2" height="3" />
+                <rect x="232" y="42" width="7" height="3" class="bat" />
+                <text x="244" y="162" text-anchor="end">[312]</text>
+              </g>
+              <path class="lcd-af" d="M158 92 h-6 v6 M178 92 h6 v6 M158 116 h-6 v-6 M178 116 h6 v-6" />
+              <rect class="lcd-shutter" x="34" y="34" width="216" height="134" />
             </g>
-            <text class="ap-f ap-f-closed" x="160" y="183" text-anchor="middle">f/16</text>
-            <text class="ap-f ap-f-open" x="160" y="183" text-anchor="middle">f/1.8</text>
           </svg>
           </div>
           <div class="view-cap">
