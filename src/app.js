@@ -33,8 +33,27 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   window.addEventListener("popstate", () => go(fromHash()));
 
+  initLabTheme();
   go(fromHash(), { instant: true });
 });
+
+// ── The Lab: light or dark sheet (remembered; follows the system until chosen) ──
+function initLabTheme() {
+  const btn = document.getElementById("lab-theme");
+  let saved = null;
+  try { saved = localStorage.getItem("lab-theme"); } catch (e) {}
+  const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const apply = (on) => {
+    document.body.classList.toggle("lab-dark", on);
+    btn.setAttribute("aria-pressed", String(on));
+  };
+  apply(dark);
+  btn.addEventListener("click", () => {
+    const on = !document.body.classList.contains("lab-dark");
+    try { localStorage.setItem("lab-theme", on ? "dark" : "light"); } catch (e) {}
+    plot(() => apply(on));
+  });
+}
 
 function fromHash() {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -45,7 +64,6 @@ function fromHash() {
 // ── Changing sheets: a plotter line sweeps down and prints the new one ──
 function go(world, { instant = false } = {}) {
   if (world === current) return;
-  const root = document.documentElement;
 
   const swap = () => {
     document.querySelectorAll(".world").forEach((el) => { el.hidden = el.dataset.worldId !== world; });
@@ -60,17 +78,23 @@ function go(world, { instant = false } = {}) {
     current = world;
   };
 
-  if (instant || reducedMotion) return swap();
+  if (instant) return swap();
+  plot(swap);
+}
 
+// Runs `change` behind the plotter sweep (or a quick fade without View Transitions)
+function plot(change) {
+  const root = document.documentElement;
+  if (reducedMotion) return change();
   if (document.startViewTransition) {
     root.classList.add("plotting");
-    const t = document.startViewTransition(() => { swap(); root.classList.add("plot-end"); });
+    const t = document.startViewTransition(() => { change(); root.classList.add("plot-end"); });
     t.finished.finally(() => root.classList.remove("plotting", "plot-end"));
   } else {
     let veil = document.querySelector(".fade-veil");
     if (!veil) { veil = document.createElement("div"); veil.className = "fade-veil"; document.body.append(veil); }
     veil.classList.add("on");
-    setTimeout(() => { swap(); requestAnimationFrame(() => veil.classList.remove("on")); }, 300);
+    setTimeout(() => { change(); requestAnimationFrame(() => veil.classList.remove("on")); }, 300);
   }
 }
 
