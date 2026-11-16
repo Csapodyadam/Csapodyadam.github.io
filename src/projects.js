@@ -12,7 +12,7 @@ const PROJECTS = [
     description:
       "A custom PCB business card built around an ESP32 that displays a digital CV and QR code on a TFT screen. Features an onboard LiPo charging IC and LDO regulator for a self-contained, portable form factor. Programmed in C++ via Arduino IDE.",
     tags: ["Altium Designer", "ESP32", "C++", "Hardware"],
-    image: "",
+    image: "assets/images/cv-display-pcb/Top_sheet_sch.png",
     placeholderLabel: "PCB Design",
     links: [],
     page: "projects/cv-display-pcb.html",
@@ -23,7 +23,7 @@ const PROJECTS = [
     description:
       "A test PCB for verifying the functionality of operational amplifier ICs. Configures the device under test as a Schmitt trigger — a passing IC drives LED indicators. Validated with a full SPICE simulation in LTSpice prior to fabrication.",
     tags: ["KiCad", "LTSpice", "Analog", "Hardware"],
-    image: "",
+    image: "assets/images/opamp-tester/page2_img1.png",
     placeholderLabel: "PCB Design",
     links: [],
     page: "projects/opamp-tester.html",
@@ -34,7 +34,7 @@ const PROJECTS = [
     description:
       "A locally-hosted AI writing assistant built with Streamlit and Ollama. Generates and refines long-form prose in four voice styles (Storytelling, Professional, Minimalist, Witty) using a local Llama 3.1 8B model. Features inline refinement, a synonym lab, session history timeline, and a full dark/light theme. Developed iteratively across six versions.",
     tags: ["Python", "Streamlit", "Ollama", "NLP"],
-    image: "",
+    image: "assets/images/quill/main_page.png",
     placeholderLabel: "AI Writing",
     links: [],
     page: "projects/quill-ai-writer.html",

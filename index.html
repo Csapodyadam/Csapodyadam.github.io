@@ -3,164 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adam Csapody | Portfolio</title>
-  <link rel="stylesheet" href="src/styles.css" />
+  <title>Ádám Csapody</title>
+  <meta name="description" content="Ádám Csapody: electrical design engineer, photographer and product owner based in Budapest." />
+  <meta name="theme-color" content="#121211" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/site.css" />
+  <link rel="stylesheet" href="src/lab.css" />
+  <link rel="stylesheet" href="src/gallery.css" />
+  <link rel="stylesheet" href="src/record.css" />
 </head>
-<body>
+<body data-world="landing">
 
-  <!-- NAV -->
-  <header class="nav-header">
-    <nav class="nav container">
-      <a href="#" class="nav-logo">csapody<span class="accent">.</span></a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+  <!-- ═══════════ TOP BAR (hidden on landing) ═══════════ -->
+  <header class="topbar">
+    <a href="#" class="wordmark" data-go="landing" aria-label="Back to start">
+      <span class="wordmark-name">Ádám Csapody</span>
+    </a>
+    <nav class="switcher" aria-label="Switch section">
+      <span class="switcher-pill" aria-hidden="true"></span>
+      <a href="#lab" data-go="lab" class="switcher-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-6 4 12 2-6h8"/></svg>
+        <span>Lab</span>
+      </a>
+      <a href="#gallery" data-go="gallery" class="switcher-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l3 7M21 12l-7 3M12 21l-3-7M3 12l7-3"/></svg>
+        <span>Gallery</span>
+      </a>
+      <a href="#record" data-go="record" class="switcher-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <span>Record</span>
+      </a>
     </nav>
   </header>
 
   <main>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-
-      <!-- Oscilloscope waveform decoration -->
-      <svg class="hero-wave" viewBox="0 0 1000 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <polyline
-          points="0,60 80,60 80,15 160,15 160,105 240,105 240,15 320,15 320,60 420,60 420,15 500,15 500,105 580,105 580,60 680,60 680,15 760,15 760,105 840,105 840,60 1000,60"
-          fill="none" stroke="rgba(0,212,255,0.12)" stroke-width="1.5" stroke-linejoin="round"/>
-        <!-- Scope cursor line -->
-        <line x1="420" y1="0" x2="420" y2="120" stroke="rgba(0,212,255,0.06)" stroke-width="1" stroke-dasharray="4 4"/>
-        <!-- Measurement markers -->
-        <circle cx="80"  cy="60"  r="3" fill="rgba(0,212,255,0.2)"/>
-        <circle cx="240" cy="105" r="3" fill="rgba(0,212,255,0.2)"/>
-        <circle cx="500" cy="15"  r="3" fill="rgba(0,212,255,0.2)"/>
-        <circle cx="760" cy="15"  r="3" fill="rgba(0,212,255,0.2)"/>
-      </svg>
-
-      <!-- Corner circuit traces -->
-      <svg class="circuit-corner circuit-tl" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M0,40 L30,40 L30,10 L60,10" fill="none" stroke="rgba(0,212,255,0.18)" stroke-width="1.5"/>
-        <path d="M0,70 L50,70 L50,30 L90,30 L90,10" fill="none" stroke="rgba(0,212,255,0.1)" stroke-width="1"/>
-        <circle cx="30" cy="40" r="3" fill="none" stroke="rgba(0,212,255,0.25)" stroke-width="1.5"/>
-        <circle cx="50" cy="70" r="3" fill="none" stroke="rgba(0,212,255,0.15)" stroke-width="1"/>
-      </svg>
-
-      <svg class="circuit-corner circuit-br" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M120,80 L90,80 L90,110 L60,110" fill="none" stroke="rgba(0,212,255,0.18)" stroke-width="1.5"/>
-        <path d="M120,50 L70,50 L70,90 L30,90 L30,110" fill="none" stroke="rgba(0,212,255,0.1)" stroke-width="1"/>
-        <circle cx="90" cy="80" r="3" fill="none" stroke="rgba(0,212,255,0.25)" stroke-width="1.5"/>
-        <circle cx="70" cy="50" r="3" fill="none" stroke="rgba(0,212,255,0.15)" stroke-width="1"/>
-      </svg>
-
-      <div class="container hero-content">
-        <p class="hero-greeting">Hi, I'm</p>
-        <h1 class="hero-name">Adam Csapody</h1>
-        <h2 class="hero-role typed-text"></h2>
-        <p class="hero-bio">
-          Electrical Design Engineer and MSc student at BME VIK, passionate about
-          PCB design, analog circuits, and sustainable electronics. I turn schematics
-          into working hardware — from first simulation to final board.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View My Work</a>
-          <a href="#contact" class="btn btn-ghost">Get in Touch</a>
-        </div>
+    <!-- ═══════════ LANDING ═══════════ -->
+    <section class="world world-landing" data-world-id="landing">
+      <div class="landing-head">
+        <p class="landing-kicker">Portfolio · Budapest</p>
+        <h1 class="landing-name">Ádám Csapody</h1>
+        <p class="landing-sub">Engineer by trade, photographer by habit. Choose a side.</p>
       </div>
 
-      <div class="hero-glow"></div>
+      <div class="doors">
+        <a href="#lab" class="door door-lab" data-go="lab">
+          <div class="door-bg" aria-hidden="true">
+            <svg class="door-trace" viewBox="0 0 400 200" preserveAspectRatio="none">
+              <path d="M0 100 H60 V40 H120 V160 H180 V40 H240 V100 H300 V40 H360 V160 H400" />
+            </svg>
+          </div>
+          <div class="door-body">
+            <span class="door-num">01</span>
+            <h2 class="door-title">The Lab</h2>
+            <p class="door-desc">Electrical &amp; IT: PCBs, analog circuits, firmware and software tools.</p>
+            <span class="door-cta">Enter <i>→</i></span>
+          </div>
+        </a>
+
+        <a href="#gallery" class="door door-gallery" data-go="gallery">
+          <div class="door-bg" aria-hidden="true">
+            <img src="assets/photos/thumb/usa-g-usag-27.jpg" alt="" />
+          </div>
+          <div class="door-body">
+            <span class="door-num">02</span>
+            <h2 class="door-title">The Gallery</h2>
+            <p class="door-desc">Photography: cities after dark, canyons, caves and quiet details.</p>
+            <span class="door-cta">Enter <i>→</i></span>
+          </div>
+        </a>
+
+        <a href="#record" class="door door-record" data-go="record">
+          <div class="door-bg" aria-hidden="true">
+            <div class="door-lines"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="door-body">
+            <span class="door-num">03</span>
+            <h2 class="door-title">The Record</h2>
+            <p class="door-desc">Professional experience: roles, education and what I bring to a team.</p>
+            <span class="door-cta">Enter <i>→</i></span>
+          </div>
+        </a>
+      </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="about section" id="about">
-      <div class="container">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-grid">
-          <div class="about-text">
-            <p>
-              I'm an Electrical Design Engineer and Product Owner with an MSc in
-              Electrical Engineering at BME VIK. My day-to-day work spans schematic
-              capture, PCB layout, and cross-functional collaboration — bridging the
-              gap between engineering and product thinking.
-            </p>
-            <p>
-              Outside of work I research sustainable electronics and take on personal
-              hardware projects that let me explore new circuits, push my design skills,
-              and build things I actually want to use.
-            </p>
-          </div>
-          <div class="about-stats">
-            <div class="stat-card">
-              <span class="stat-number" id="projects-count">0</span>
-              <span class="stat-label">Projects Built</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-number" id="skills-count">0</span>
-              <span class="stat-label">Technologies</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-number">∞</span>
-              <span class="stat-label">Boards Reviewed</span>
-            </div>
+    <!-- ═══════════ THE LAB ═══════════ -->
+    <section class="world world-lab" data-world-id="lab" hidden>
+      <div class="lab-grid-bg" aria-hidden="true"></div>
+
+      <header class="hero lab-hero">
+        <svg class="lab-scope" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
+          <path class="scope-grid" d="M0 40H1000M0 80H1000M0 120H1000M200 0V160M400 0V160M600 0V160M800 0V160"/>
+          <path class="scope-trace" d="M0 80 H90 V24 H190 V136 H290 V24 H390 V80 H520 V24 H620 V136 H720 V80 H820 V24 H920 V136 H1000"/>
+        </svg>
+        <div class="wrap hero-anim">
+          <p class="eyebrow" style="--i:0"><span>01</span> The Lab · Electrical &amp; IT</p>
+          <h1 class="hero-title" style="--i:1">Schematics in.<br/><span class="accent">Working hardware</span> out.</h1>
+          <p class="hero-intro" style="--i:2">
+            Electrical design engineer and MSc student at BME VIK. I work across PCB design,
+            analog circuits and sustainable electronics, and build software tools when a problem
+            needs one. Everything here goes from first simulation to a finished board or app.
+          </p>
+          <p class="lab-typed" style="--i:3"><span class="prompt">&gt;</span> <span class="typed-text"></span><span class="caret">_</span></p>
+          <div class="lab-stats" style="--i:4">
+            <div><b id="lab-count-projects">0</b><span>projects</span></div>
+            <div><b id="lab-count-skills">0</b><span>technologies</span></div>
+            <div><b>∞</b><span>boards reviewed</span></div>
           </div>
         </div>
-      </div>
-    </section>
+      </header>
 
-    <!-- PROJECTS -->
-    <section class="projects section" id="projects">
-      <div class="container">
-        <h2 class="section-title">Projects</h2>
-        <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">All</button>
+      <section class="block wrap">
+        <div class="block-head reveal">
+          <span class="block-num">01</span><h2>Projects</h2>
         </div>
-        <div class="projects-grid" id="projects-grid"></div>
-      </div>
-    </section>
+        <div class="lab-filters reveal" id="lab-filters"></div>
+        <div class="lab-projects" id="lab-projects"></div>
+      </section>
 
-    <!-- SKILLS -->
-    <section class="skills section" id="skills">
-      <div class="container">
-        <h2 class="section-title">Skills</h2>
-        <div class="skills-grid" id="skills-grid"></div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact section" id="contact">
-      <div class="container">
-        <h2 class="section-title">Get In Touch</h2>
-        <p class="contact-subtitle">
-          Have a project, collaboration idea, or just want to connect? Feel free to reach out.
-        </p>
-        <div class="contact-links">
-          <a href="mailto:csapody10@gmail.com" class="contact-card">
-            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
-            <span>csapody10@gmail.com</span>
-          </a>
-          <a href="https://www.linkedin.com/in/ádám-csapody-a98938210" target="_blank" rel="noopener" class="contact-card">
-            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            <span>LinkedIn</span>
-          </a>
+      <section class="block wrap">
+        <div class="block-head reveal">
+          <span class="block-num">02</span><h2>Toolkit</h2>
         </div>
-      </div>
+        <div class="lab-skills" id="lab-skills"></div>
+      </section>
+
+      <section class="block wrap">
+        <div class="block-head reveal">
+          <span class="block-num">03</span><h2>Signal me</h2>
+        </div>
+        <div class="contact-row reveal">
+          <a href="mailto:csapody10@gmail.com">csapody10@gmail.com</a>
+          <a href="https://www.linkedin.com/in/ádám-csapody-a98938210" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ═══════════ THE GALLERY ═══════════ -->
+    <section class="world world-gallery" data-world-id="gallery" hidden>
+      <header class="hero gallery-hero">
+        <div class="wrap hero-anim">
+          <p class="eyebrow" style="--i:0"><span>02</span> The Gallery · Photography</p>
+          <h1 class="hero-title" style="--i:1">Light, found<br/><em>along the way.</em></h1>
+          <p class="hero-intro" style="--i:2" id="gallery-intro">
+            Photographs from Budapest, Slovenia, the American Southwest and wherever else the camera came along.
+          </p>
+        </div>
+        <ol class="gallery-index wrap hero-anim" id="gallery-index"></ol>
+      </header>
+
+      <nav class="gallery-chips" id="gallery-chips" aria-label="Series"></nav>
+      <div class="gallery-chapters wrap" id="gallery-chapters"></div>
+    </section>
+
+    <!-- ═══════════ THE RECORD ═══════════ -->
+    <section class="world world-record" data-world-id="record" hidden>
+      <header class="hero record-hero">
+        <div class="wrap record-hero-grid">
+          <div class="hero-anim">
+            <p class="eyebrow" style="--i:0"><span>03</span> The Record · Professional</p>
+            <h1 class="hero-title" style="--i:1" id="record-headline"></h1>
+            <p class="hero-intro" style="--i:2" id="record-summary"></p>
+            <div class="record-actions" style="--i:3" id="record-actions"></div>
+          </div>
+          <dl class="record-facts hero-anim" id="record-facts"></dl>
+        </div>
+      </header>
+
+      <section class="block wrap">
+        <div class="block-head reveal"><span class="block-num">01</span><h2>Experience</h2></div>
+        <ol class="timeline" id="record-experience"></ol>
+      </section>
+
+      <section class="block wrap">
+        <div class="block-head reveal"><span class="block-num">02</span><h2>Education</h2></div>
+        <ol class="timeline" id="record-education"></ol>
+      </section>
+
+      <section class="block wrap">
+        <div class="block-head reveal"><span class="block-num">03</span><h2>Capabilities</h2></div>
+        <div class="record-caps" id="record-caps"></div>
+      </section>
     </section>
 
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>Designed &amp; built by Adam Csapody &mdash; <span id="year"></span></p>
-    </div>
+  <footer class="site-footer">
+    <span>© <span id="year"></span> Ádám Csapody</span>
+    <span class="footer-worlds">
+      <a href="#lab" data-go="lab">Lab</a> · <a href="#gallery" data-go="gallery">Gallery</a> · <a href="#record" data-go="record">Record</a>
+    </span>
   </footer>
 
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Photo viewer">
+    <button class="lb-close" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" aria-label="Previous photo">←</button>
+    <figure class="lb-figure">
+      <img class="lb-img" alt="" />
+      <figcaption class="lb-cap">
+        <span class="lb-title"></span>
+        <span class="lb-series"></span>
+        <span class="lb-exif"></span>
+      </figcaption>
+    </figure>
+    <button class="lb-nav lb-next" aria-label="Next photo">→</button>
+    <span class="lb-count"></span>
+  </div>
+
   <script src="src/projects.js"></script>
-  <script src="src/main.js"></script>
+  <script src="src/data/photos.js"></script>
+  <script src="src/data/profile.js"></script>
+  <script src="src/app.js"></script>
 </body>
 </html>
