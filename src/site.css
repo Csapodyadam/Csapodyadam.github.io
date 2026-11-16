@@ -236,8 +236,43 @@ html.plotting.plot-end .plotter { top: calc(100vh - 2px); }
 }
 
 .pane-office { background: #1d3830; display: grid; place-items: center; }
-.pane-office .index-card { width: 62%; transform: rotate(-3deg); transition: transform .8s var(--ease-out); }
-.view:hover .pane-office .index-card { transform: rotate(0deg) scale(1.04); }
+.pane-office { background: radial-gradient(90% 80% at 50% 40%, #24463c, #1d3830 70%); container-type: size; --u: .64cqw; }
+
+/* Office cover: a business card. Hover straightens it and a foil sheen passes over. */
+.namecard {
+  position: relative; overflow: hidden;
+  width: calc(100 * var(--u)); aspect-ratio: 85 / 55;
+  padding: calc(7 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u));
+  display: grid; grid-template-rows: auto auto 1fr auto; align-content: start;
+  background: linear-gradient(160deg, #f6f0e2, #ebe2cd);
+  color: #1d3830; font-family: 'Schibsted Grotesk', sans-serif;
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 2px 3px rgba(0,0,0,.25), 0 22px 36px -16px rgba(0,0,0,.65);
+  transform: rotate(-4deg) translateY(2%);
+  transition: transform .9s var(--ease-out), box-shadow .9s var(--ease-out);
+}
+.namecard > * { position: relative; }
+.nc-mono {
+  position: absolute; top: calc(7 * var(--u)); right: calc(8 * var(--u));
+  width: calc(13 * var(--u)); aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center;
+  border: calc(.5 * var(--u)) solid #b08a3e; color: #b08a3e;
+  font-size: calc(4.6 * var(--u)); font-weight: 800; letter-spacing: -.02em;
+}
+.nc-name { font-size: calc(8.6 * var(--u)); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; padding-right: calc(16 * var(--u)); }
+.nc-role { margin-top: calc(2.5 * var(--u)); font-size: calc(4.3 * var(--u)); line-height: 1.35; color: #3d5a50; padding-top: calc(2.5 * var(--u)); border-top: calc(.4 * var(--u)) solid #b08a3e; width: 62%; }
+.nc-foot { display: flex; justify-content: space-between; gap: calc(3 * var(--u)); font-size: calc(3.6 * var(--u)); color: #4f6a60; align-self: end; }
+.nc-sheen {
+  position: absolute; inset: -20% auto -20% -60%; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 246, 220, .75) 50%, transparent);
+  transform: skewX(-18deg); opacity: 0;
+}
+.view:hover .namecard, .view:focus-visible .namecard {
+  transform: rotate(0deg) translateY(-3%) scale(1.05);
+  box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 3px 5px rgba(0,0,0,.2), 0 34px 44px -18px rgba(0,0,0,.7);
+}
+.view:hover .nc-sheen, .view:focus-visible .nc-sheen { animation: sheen 1.1s .2s var(--ease) both; }
+@keyframes sheen { 0% { left: -60%; opacity: 1; } 100% { left: 130%; opacity: 1; } }
 
 /* index card, shared by the landing and The Office */
 .index-card {
@@ -280,7 +315,7 @@ body[data-world="landing"] .site-footer { display: none; }
   .views { grid-template-columns: 1fr; }
   .view { grid-template-columns: 38% 1fr; grid-template-rows: auto; }
   .view-pane { aspect-ratio: auto; min-height: 120px; border-bottom: 0; border-right: 1px solid var(--rule); }
-  .pane-office .index-card { width: 84%; font-size: .58rem; padding: .5rem .6rem; }
+  .pane-office { --u: .84cqw; }
   .view-cap { grid-template-columns: 1fr; padding: .8rem .9rem; }
   .view-cap h2 { font-size: 1.25rem; }
   .view-sheet { grid-column: 1; grid-row: auto; order: -1; }
