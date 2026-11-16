@@ -4,86 +4,88 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ádám Csapody</title>
-  <meta name="description" content="Ádám Csapody: electrical design engineer, photographer and product owner based in Budapest." />
-  <meta name="theme-color" content="#121211" />
+  <meta name="description" content="Ádám Csapody, electrical design engineer and photographer in Budapest." />
+  <meta name="theme-color" content="#26282a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Hanken+Grotesk:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="src/site.css" />
   <link rel="stylesheet" href="src/lab.css" />
   <link rel="stylesheet" href="src/gallery.css" />
-  <link rel="stylesheet" href="src/record.css" />
+  <link rel="stylesheet" href="src/office.css" />
 </head>
 <body data-world="landing">
 
-  <!-- ═══════════ TOP BAR (hidden on landing) ═══════════ -->
-  <header class="topbar">
-    <a href="#" class="wordmark" data-go="landing" aria-label="Back to start">
-      <span class="wordmark-name">Ádám Csapody</span>
+  <!-- Drawing-sheet frame with grid references (desktop) -->
+  <div class="sheet-frame" aria-hidden="true">
+    <div class="ref ref-top"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+    <div class="ref ref-bottom"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+    <div class="ref ref-left"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i></div>
+    <div class="ref ref-right"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i></div>
+  </div>
+
+  <!-- Title block = navigation -->
+  <header class="titleblock">
+    <a href="./" class="tb-cell tb-name" data-go="landing">
+      <small>Drawn by</small>
+      <span>Ádám Csapody</span>
     </a>
-    <nav class="switcher" aria-label="Switch section">
-      <span class="switcher-pill" aria-hidden="true"></span>
-      <a href="#lab" data-go="lab" class="switcher-item">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-6 4 12 2-6h8"/></svg>
-        <span>Lab</span>
-      </a>
-      <a href="#gallery" data-go="gallery" class="switcher-item">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l3 7M21 12l-7 3M12 21l-3-7M3 12l7-3"/></svg>
-        <span>Gallery</span>
-      </a>
-      <a href="#record" data-go="record" class="switcher-item">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-        <span>Record</span>
-      </a>
+    <nav class="tb-sheets" aria-label="Sheets">
+      <a href="#lab" class="tb-cell tb-sheet" data-go="lab"><small>Sheet 1</small><span>The Lab</span></a>
+      <a href="#gallery" class="tb-cell tb-sheet" data-go="gallery"><small>Sheet 2</small><span>The Gallery</span></a>
+      <a href="#office" class="tb-cell tb-sheet" data-go="office"><small>Sheet 3</small><span>The Office</span></a>
     </nav>
+    <div class="tb-cell tb-rev"><small>Revision</small><span>Nov 2026</span></div>
   </header>
+
+  <!-- plotter line used during sheet changes -->
+  <div class="plotter" aria-hidden="true"></div>
 
   <main>
 
     <!-- ═══════════ LANDING ═══════════ -->
     <section class="world world-landing" data-world-id="landing">
       <div class="landing-head">
-        <p class="landing-kicker">Portfolio · Budapest</p>
-        <h1 class="landing-name">Ádám Csapody</h1>
-        <p class="landing-sub">Engineer by trade, photographer by habit. Choose a side.</p>
+        <h1 class="landing-name">Ádám<br />Csapody</h1>
+        <p class="landing-sub">Electrical design engineer in Budapest. I design circuit boards, own products, and carry a camera everywhere.</p>
       </div>
 
-      <div class="doors">
-        <a href="#lab" class="door door-lab" data-go="lab">
-          <div class="door-bg" aria-hidden="true">
-            <svg class="door-trace" viewBox="0 0 400 200" preserveAspectRatio="none">
-              <path d="M0 100 H60 V40 H120 V160 H180 V40 H240 V100 H300 V40 H360 V160 H400" />
-            </svg>
+      <div class="views">
+        <a href="#lab" class="view" data-go="lab">
+          <div class="view-pane pane-lab">
+            <img src="assets/images/cv-display-pcb/Top_sheet_sch.png" alt="" />
           </div>
-          <div class="door-body">
-            <span class="door-num">01</span>
-            <h2 class="door-title">The Lab</h2>
-            <p class="door-desc">Electrical &amp; IT: PCBs, analog circuits, firmware and software tools.</p>
-            <span class="door-cta">Enter <i>→</i></span>
+          <div class="view-cap">
+            <span class="view-sheet">Sheet 1</span>
+            <h2>The Lab</h2>
+            <p>Circuit boards, analog design, firmware and the software tools I build.</p>
           </div>
         </a>
 
-        <a href="#gallery" class="door door-gallery" data-go="gallery">
-          <div class="door-bg" aria-hidden="true">
+        <a href="#gallery" class="view" data-go="gallery">
+          <div class="view-pane pane-gallery">
             <img src="assets/photos/thumb/usa-g-usag-27.jpg" alt="" />
           </div>
-          <div class="door-body">
-            <span class="door-num">02</span>
-            <h2 class="door-title">The Gallery</h2>
-            <p class="door-desc">Photography: cities after dark, canyons, caves and quiet details.</p>
-            <span class="door-cta">Enter <i>→</i></span>
+          <div class="view-cap">
+            <span class="view-sheet">Sheet 2</span>
+            <h2>The Gallery</h2>
+            <p>Photographs of cities after dark, canyons, caves and small things.</p>
           </div>
         </a>
 
-        <a href="#record" class="door door-record" data-go="record">
-          <div class="door-bg" aria-hidden="true">
-            <div class="door-lines"><i></i><i></i><i></i><i></i><i></i></div>
+        <a href="#office" class="view" data-go="office">
+          <div class="view-pane pane-office">
+            <div class="index-card">
+              <b>Csapody, Ádám</b>
+              <span>Electrical Design Engineer</span>
+              <span>Product Owner</span>
+              <span>MSc, BME VIK</span>
+            </div>
           </div>
-          <div class="door-body">
-            <span class="door-num">03</span>
-            <h2 class="door-title">The Record</h2>
-            <p class="door-desc">Professional experience: roles, education and what I bring to a team.</p>
-            <span class="door-cta">Enter <i>→</i></span>
+          <div class="view-cap">
+            <span class="view-sheet">Sheet 3</span>
+            <h2>The Office</h2>
+            <p>Where I've worked, what I studied, and what I bring to a team.</p>
           </div>
         </a>
       </div>
@@ -91,125 +93,134 @@
 
     <!-- ═══════════ THE LAB ═══════════ -->
     <section class="world world-lab" data-world-id="lab" hidden>
-      <div class="lab-grid-bg" aria-hidden="true"></div>
-
-      <header class="hero lab-hero">
-        <svg class="lab-scope" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
-          <path class="scope-grid" d="M0 40H1000M0 80H1000M0 120H1000M200 0V160M400 0V160M600 0V160M800 0V160"/>
-          <path class="scope-trace" d="M0 80 H90 V24 H190 V136 H290 V24 H390 V80 H520 V24 H620 V136 H720 V80 H820 V24 H920 V136 H1000"/>
-        </svg>
-        <div class="wrap hero-anim">
-          <p class="eyebrow" style="--i:0"><span>01</span> The Lab · Electrical &amp; IT</p>
-          <h1 class="hero-title" style="--i:1">Schematics in.<br/><span class="accent">Working hardware</span> out.</h1>
-          <p class="hero-intro" style="--i:2">
-            Electrical design engineer and MSc student at BME VIK. I work across PCB design,
-            analog circuits and sustainable electronics, and build software tools when a problem
-            needs one. Everything here goes from first simulation to a finished board or app.
+      <header class="lab-hero wrap">
+        <div class="lab-hero-text">
+          <h1>Schematics in, working hardware out.</h1>
+          <p>
+            I'm an electrical design engineer and MSc student at BME VIK. Most of my work is PCB
+            design and analog circuits, with a research interest in sustainable electronics. When a
+            problem needs software, I write that too.
           </p>
-          <p class="lab-typed" style="--i:3"><span class="prompt">&gt;</span> <span class="typed-text"></span><span class="caret">_</span></p>
-          <div class="lab-stats" style="--i:4">
-            <div><b id="lab-count-projects">0</b><span>projects</span></div>
-            <div><b id="lab-count-skills">0</b><span>technologies</span></div>
-            <div><b>∞</b><span>boards reviewed</span></div>
-          </div>
         </div>
+        <svg class="lab-schematic" viewBox="0 0 400 330" role="img" aria-label="Schematic of an op-amp Schmitt trigger driving an LED">
+          <g class="sch-wire">
+            <path d="M44 185 H90 M150 185 H210" />
+            <path d="M290 210 H350 V222" />
+            <path d="M320 210 V120 H290 M230 120 H180 V235 H210" />
+            <path d="M180 235 V244 M180 304 V306" />
+            <path d="M350 242 V250 M350 310 V314" />
+          </g>
+          <g class="sch-part">
+            <path d="M90 185 l5 -7 l10 14 l10 -14 l10 14 l10 -14 l10 14 l5 -7" />
+            <path d="M230 120 l5 -7 l10 14 l10 -14 l10 14 l10 -14 l10 14 l5 -7" />
+            <path d="M180 244 l7 5 l-14 10 l14 10 l-14 10 l14 10 l-14 10 l7 5" />
+            <path d="M210 168 V252 L290 210 Z" />
+            <path d="M340 222 h20 l-10 18 z M340 242 h20" />
+            <path d="M362 226 l9 -7 M362 234 l9 -7" />
+            <path d="M350 250 l7 5 l-14 10 l14 10 l-14 10 l14 10 l-14 10 l7 5" />
+            <path d="M168 306 h24 M173 311 h14 M178 316 h4" /><path d="M338 314 h24 M343 319 h14 M348 324 h4" />
+          </g>
+          <g class="sch-dots">
+            <circle cx="44" cy="185" r="3.5" class="hollow" />
+            <circle cx="320" cy="210" r="3" /><circle cx="180" cy="235" r="3" />
+          </g>
+          <g class="sch-text">
+            <text x="40" y="172">VIN</text>
+            <text x="108" y="170">R1</text><text x="108" y="208" class="val">10k</text>
+            <text x="248" y="105">R2</text><text x="244" y="143" class="val">100k</text>
+            <text x="196" y="272">R3</text><text x="196" y="285" class="val">10k</text>
+            <text x="364" y="276">R4</text><text x="364" y="289" class="val">330</text>
+            <text x="216" y="190" class="pin">−</text><text x="216" y="240" class="pin">+</text>
+            <text x="246" y="214">U1</text><text x="236" y="270" class="val">LM358</text>
+            <text x="374" y="238">D1</text>
+            <text x="300" y="203">OUT</text>
+          </g>
+        </svg>
       </header>
 
-      <section class="block wrap">
-        <div class="block-head reveal">
-          <span class="block-num">01</span><h2>Projects</h2>
-        </div>
-        <div class="lab-filters reveal" id="lab-filters"></div>
+      <section class="wrap lab-section">
+        <h2 class="lab-h2">Projects</h2>
+        <div class="lab-filters" id="lab-filters"></div>
         <div class="lab-projects" id="lab-projects"></div>
       </section>
 
-      <section class="block wrap">
-        <div class="block-head reveal">
-          <span class="block-num">02</span><h2>Toolkit</h2>
-        </div>
-        <div class="lab-skills" id="lab-skills"></div>
+      <section class="wrap lab-section">
+        <h2 class="lab-h2">Bill of materials</h2>
+        <p class="lab-note">The tools and skills that go into my work.</p>
+        <table class="bom" id="lab-bom"></table>
       </section>
 
-      <section class="block wrap">
-        <div class="block-head reveal">
-          <span class="block-num">03</span><h2>Signal me</h2>
-        </div>
-        <div class="contact-row reveal">
+      <section class="wrap lab-section lab-contact">
+        <h2 class="lab-h2">Get in touch</h2>
+        <p>
           <a href="mailto:csapody10@gmail.com">csapody10@gmail.com</a>
-          <a href="https://www.linkedin.com/in/ádám-csapody-a98938210" target="_blank" rel="noopener">LinkedIn ↗</a>
-        </div>
+          <a href="https://www.linkedin.com/in/ádám-csapody-a98938210" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
       </section>
     </section>
 
     <!-- ═══════════ THE GALLERY ═══════════ -->
     <section class="world world-gallery" data-world-id="gallery" hidden>
-      <header class="hero gallery-hero">
-        <div class="wrap hero-anim">
-          <p class="eyebrow" style="--i:0"><span>02</span> The Gallery · Photography</p>
-          <h1 class="hero-title" style="--i:1">Light, found<br/><em>along the way.</em></h1>
-          <p class="hero-intro" style="--i:2" id="gallery-intro">
-            Photographs from Budapest, Slovenia, the American Southwest and wherever else the camera came along.
-          </p>
+      <header class="gallery-hero">
+        <img src="assets/photos/full/usa-g-usag-14.jpg" alt="A person sitting on a rock ledge above the Grand Canyon" class="gallery-hero-img" />
+        <div class="gallery-hero-text wrap">
+          <h1>The Gallery</h1>
+          <p id="gallery-intro"></p>
         </div>
-        <ol class="gallery-index wrap hero-anim" id="gallery-index"></ol>
       </header>
 
-      <nav class="gallery-chips" id="gallery-chips" aria-label="Series"></nav>
+      <div class="contact-sheet wrap" id="contact-sheet"></div>
+
+      <nav class="gallery-nav" id="gallery-nav" aria-label="Series"></nav>
       <div class="gallery-chapters wrap" id="gallery-chapters"></div>
     </section>
 
-    <!-- ═══════════ THE RECORD ═══════════ -->
-    <section class="world world-record" data-world-id="record" hidden>
-      <header class="hero record-hero">
-        <div class="wrap record-hero-grid">
-          <div class="hero-anim">
-            <p class="eyebrow" style="--i:0"><span>03</span> The Record · Professional</p>
-            <h1 class="hero-title" style="--i:1" id="record-headline"></h1>
-            <p class="hero-intro" style="--i:2" id="record-summary"></p>
-            <div class="record-actions" style="--i:3" id="record-actions"></div>
-          </div>
-          <dl class="record-facts hero-anim" id="record-facts"></dl>
+    <!-- ═══════════ THE OFFICE ═══════════ -->
+    <section class="world world-office" data-world-id="office" hidden>
+      <header class="office-hero wrap">
+        <div class="office-intro">
+          <h1 id="office-headline"></h1>
+          <p id="office-summary"></p>
+          <div class="office-actions" id="office-actions"></div>
         </div>
+        <div class="index-card office-card" id="office-card"></div>
       </header>
 
-      <section class="block wrap">
-        <div class="block-head reveal"><span class="block-num">01</span><h2>Experience</h2></div>
-        <ol class="timeline" id="record-experience"></ol>
+      <section class="wrap office-section">
+        <h2>Experience</h2>
+        <ol class="ledger" id="office-experience"></ol>
       </section>
 
-      <section class="block wrap">
-        <div class="block-head reveal"><span class="block-num">02</span><h2>Education</h2></div>
-        <ol class="timeline" id="record-education"></ol>
+      <section class="wrap office-section">
+        <h2>Education</h2>
+        <ol class="ledger" id="office-education"></ol>
       </section>
 
-      <section class="block wrap">
-        <div class="block-head reveal"><span class="block-num">03</span><h2>Capabilities</h2></div>
-        <div class="record-caps" id="record-caps"></div>
+      <section class="wrap office-section">
+        <h2>What I bring</h2>
+        <ul class="office-caps" id="office-caps"></ul>
       </section>
     </section>
 
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer wrap">
     <span>© <span id="year"></span> Ádám Csapody</span>
-    <span class="footer-worlds">
-      <a href="#lab" data-go="lab">Lab</a> · <a href="#gallery" data-go="gallery">Gallery</a> · <a href="#record" data-go="record">Record</a>
-    </span>
+    <a href="mailto:csapody10@gmail.com">csapody10@gmail.com</a>
   </footer>
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Photo viewer">
     <button class="lb-close" aria-label="Close">×</button>
-    <button class="lb-nav lb-prev" aria-label="Previous photo">←</button>
+    <button class="lb-nav lb-prev" aria-label="Previous photo">‹</button>
     <figure class="lb-figure">
       <img class="lb-img" alt="" />
       <figcaption class="lb-cap">
         <span class="lb-title"></span>
-        <span class="lb-series"></span>
-        <span class="lb-exif"></span>
+        <span class="lb-meta"></span>
       </figcaption>
     </figure>
-    <button class="lb-nav lb-next" aria-label="Next photo">→</button>
+    <button class="lb-nav lb-next" aria-label="Next photo">›</button>
     <span class="lb-count"></span>
   </div>
 
