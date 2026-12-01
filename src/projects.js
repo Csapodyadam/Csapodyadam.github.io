@@ -40,17 +40,6 @@ const PROJECTS = [
     page: "projects/quill-ai-writer.html",
     featured: false,
   },
-  {
-    title: "PodcastCopilot",
-    description:
-      "A real-time research assistant for podcast hosts. It listens to the conversation, transcribes it with Whisper, and spots questions and knowledge gaps as they come up, turning each into a button with a short answer and sources. Works in Hungarian and English, summarizes older transcript to keep long sessions in context, and runs entirely in the browser with your own Groq key.",
-    tags: ["JavaScript", "Web Audio", "Whisper", "LLM"],
-    image: "",
-    placeholderLabel: "AI Tool",
-    links: [{ label: "Try the live demo", url: "PodcastCopilot/index.html" }],
-    page: "",
-    featured: false,
-  },
 ];
 
 // ── SKILLS ────────────────────────────────────
