@@ -1,3 +1,5 @@
 /Photos/
 .claude/settings.local.json
 .tmp_sheets/
+Claude outputs/
+.claude/launch.json
