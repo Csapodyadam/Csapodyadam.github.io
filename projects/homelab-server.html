@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homelab Server | Ádám Csapody</title>
+  <meta name="theme-color" content="#f1f2ec" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../src/site.css" />
+  <link rel="stylesheet" href="../src/lab.css" />
+  <link rel="stylesheet" href="../src/project.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet" />
+</head>
+<body data-world="lab">
+  <script src="../src/detail.js"></script>
+
+  <div class="sheet-frame" aria-hidden="true">
+    <div class="ref ref-top"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+    <div class="ref ref-bottom"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+    <div class="ref ref-left"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i></div>
+    <div class="ref ref-right"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i></div>
+  </div>
+
+  <header class="titleblock">
+    <a href="../" class="tb-cell tb-name"><small>Drawn by</small><span>Ádám Csapody</span></a>
+    <nav class="tb-sheets" aria-label="Sheets">
+      <a href="../#lab" class="tb-cell tb-sheet is-active" aria-current="page"><small>Sheet 1</small><span>The Lab</span></a>
+      <a href="../#gallery" class="tb-cell tb-sheet"><small>Sheet 2</small><span>The Gallery</span></a>
+      <a href="../#office" class="tb-cell tb-sheet"><small>Sheet 3</small><span>The Office</span></a>
+    </nav>
+    <div class="tb-cell tb-rev"><small>Detail</small><span>U4</span></div>
+  </header>
+
+  <main class="project-main">
+
+    <!-- HERO -->
+    <section class="proj-hero">
+      <div class="container">
+        <button class="lab-theme" id="lab-theme" type="button" aria-pressed="false" aria-label="Dark sheet"><span>Light</span><span>Dark</span></button>
+        <a href="../#lab" class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to The Lab
+        </a>
+
+        <div class="proj-hero-content">
+          <div class="proj-tags-row">
+            <span class="tag">Linux</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Networking</span>
+            <span class="tag">Self-hosting</span>
+          </div>
+          <h1 class="proj-title">Homelab Server</h1>
+          <p class="proj-subtitle">
+            A retired 2015 business laptop turned into an always-on home server. It hosts a dozen
+            self-hosted services for my household (DNS filtering, file sync, photo backup, media
+            streaming, home automation and a voice assistant I wrote) behind an encrypted VPN, with
+            nightly backups and push alerts. No ports are open to the internet.
+          </p>
+
+          <div class="proj-meta-row">
+            <div class="proj-meta-item">
+              <span class="proj-meta-label">OS</span>
+              <span class="proj-meta-value">Debian 13, headless</span>
+            </div>
+            <div class="proj-meta-item">
+              <span class="proj-meta-label">Hardware</span>
+              <span class="proj-meta-value">2 cores / 4 threads, 8 GB RAM</span>
+            </div>
+            <div class="proj-meta-item">
+              <span class="proj-meta-label">Runtime</span>
+              <span class="proj-meta-value">Docker Compose, systemd</span>
+            </div>
+            <div class="proj-meta-item">
+              <span class="proj-meta-label">Access</span>
+              <span class="proj-meta-value">VPN only (WireGuard)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="proj-section" id="overview">
+      <div class="container proj-section-grid">
+        <div class="proj-section-label">
+          <span class="section-number">01</span>
+          <span class="section-name">Overview</span>
+        </div>
+        <div class="proj-section-body">
+          <h2>What is it?</h2>
+          <p>
+            The goal was to stop relying on big-tech cloud services for my family's photos, files and
+            media while keeping the setup cheap, quiet and safe. A spare laptop already has a
+            battery (a built-in UPS), low idle power and enough CPU for these services, so it became the server.
+          </p>
+          <p>
+            The build was planned in phases: base system first, then core services, then protection
+            (backups and monitoring), and only then the extras. Every change was written down in a
+            dated log, so any step can be reproduced or rolled back.
+          </p>
+
+          <figure class="sim-figure">
+            <div class="img-frame-wide">
+              <img src="../assets/images/homelab/architecture.svg" alt="Block diagram: phone, laptop and family devices connect over an encrypted VPN mesh to a reverse proxy, which serves containerised services; data on the internal SSD is backed up nightly to a USB disk, and monitoring sends push alerts to the phone." />
+            </div>
+          </figure>
+
+          <div class="feature-grid">
+            <div class="feature-card">
+              <span class="feature-icon">&#9654;</span>
+              <div>
+                <strong>DNS filtering</strong>
+                <p>Pi-hole blocks ads and trackers for any device that opts in, at home or on the go, over the VPN.</p>
+              </div>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">&#9654;</span>
+              <div>
+                <strong>Files and photos</strong>
+                <p>Nextcloud, Syncthing and a Samba share for documents; Immich for phone photo backup with face and smart search.</p>
+              </div>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">&#9654;</span>
+              <div>
+                <strong>Media</strong>
+                <p>Jellyfin streams the movie library, with hardware transcoding on the integrated GPU (VA-API) so the small CPU stays free.</p>
+              </div>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">&#9654;</span>
+              <div>
+                <strong>Home automation</strong>
+                <p>Home Assistant with a server-health dashboard and a CPU-temperature alert to my phone.</p>
+              </div>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">&#9654;</span>
+              <div>
+                <strong>Voice assistant</strong>
+                <p>My own service: a phone shortcut sends dictated text, an LLM turns it into an event or to-do, and it lands in my calendar.</p>
+              </div>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">&#9654;</span>
+              <div>
+                <strong>Family accounts</strong>
+                <p>Each person gets an app account with a storage quota, never shell access, so everyone has a private space.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="proj-section proj-section-alt" id="security">
+      <div class="container proj-section-grid">
+        <div class="proj-section-label">
+          <span class="section-number">02</span>
+          <span class="section-name">Security</span>
+        </div>
+        <div class="proj-section-body">
+          <h2>Private by design</h2>
+          <p>
+            The server holds family photos and documents, so the threat model came first. Instead of
+            port forwarding, every device joins a WireGuard-based mesh VPN (Tailscale), and the
+            services are reachable only from inside it. A reverse proxy (Caddy) gives each service its own
+            HTTPS address on a custom domain, with certificates issued without exposing the server
+            to the internet.
+          </p>
+
+          <div class="mode-cards">
+            <div class="mode-card">
+              <div class="mode-card-header">
+                <span class="mode-badge mode-single">Least privilege</span>
+              </div>
+              <p>
+                The everyday admin login cannot read family data: it has no Docker access and the
+                photo store is root-only. Admin dashboards are limited to a short list of my own
+                devices; shared users only see the apps meant for them.
+              </p>
+            </div>
+            <div class="mode-card">
+              <div class="mode-card-header">
+                <span class="mode-badge mode-dual">Hardening</span>
+              </div>
+              <p>
+                Key-only SSH with a passphrase-protected key, automatic security updates, and
+                end-to-end encrypted folders available in Nextcloud for the most sensitive files.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELIABILITY -->
+    <section class="proj-section" id="reliability">
+      <div class="container proj-section-grid">
+        <div class="proj-section-label">
+          <span class="section-number">03</span>
+          <span class="section-name">Reliability</span>
+        </div>
+        <div class="proj-section-body">
+          <h2>Backups and monitoring</h2>
+          <p>
+            restic takes an encrypted, deduplicated snapshot every night to a separate USB disk,
+            keeping 7 daily, 4 weekly and 6 monthly copies. Databases are dumped first so the
+            snapshot is consistent. A backup only counts once it has been restored: restores are
+            rehearsed into a staging folder and checked before anything is copied back.
+          </p>
+          <p>
+            Uptime Kuma checks the services, and smartd watches the disks. Failures, backup errors
+            and a weekly disk report go to my phone as push notifications through a self-hosted
+            ntfy server.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSONS -->
+    <section class="proj-section proj-section-alt" id="lessons">
+      <div class="container proj-section-grid">
+        <div class="proj-section-label">
+          <span class="section-number">04</span>
+          <span class="section-name">Debugging</span>
+        </div>
+        <div class="proj-section-body">
+          <h2>Problems worth solving</h2>
+          <ul class="v2-list">
+            <li>
+              <span class="v2-bullet">&#9670;</span>
+              <div>
+                <strong>A dead cooling fan</strong>
+                <p>The BIOS reported a failed fan, and the CPU throttle counters climbed into the tens of thousands under load. Until the fan is replaced, the CPU runs with turbo boost off, and the heaviest job (photo machine learning) is capped to two cores with one job at a time. A temperature alert to my phone fires above 90 &deg;C.</p>
+              </div>
+            </li>
+            <li>
+              <span class="v2-bullet">&#9670;</span>
+              <div>
+                <strong>A boot-order race</strong>
+                <p>Disk-health monitoring failed after reboots because the USB disk was not ready yet when the service started. A systemd retry drop-in fixed it without changing the vendor unit.</p>
+              </div>
+            </li>
+            <li>
+              <span class="v2-bullet">&#9670;</span>
+              <div>
+                <strong>Fail-safe DNS</strong>
+                <p>Making the server the DNS for the whole network would take every device offline whenever it rebooted. Devices opt in to the filter instead, so a server outage never breaks anyone's internet.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-proj">
+      <a href="../#lab" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to The Lab
+      </a>
+      <p>© <span id="year"></span> Ádám Csapody</p>
+    </div>
+  </footer>
+</body>
+</html>

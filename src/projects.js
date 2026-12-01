@@ -40,6 +40,17 @@ const PROJECTS = [
     page: "projects/quill-ai-writer.html",
     featured: false,
   },
+  {
+    title: "Homelab Server",
+    description:
+      "A retired 2015 laptop turned into an always-on home server for my household: DNS filtering, file sync, photo backup, media streaming, home automation and a voice assistant I wrote, all in Docker. Reachable only over an encrypted VPN with no open ports, with nightly encrypted backups, tested restores and push alerts for disk, temperature and service failures.",
+    tags: ["Linux", "Docker", "Networking", "Self-hosting"],
+    image: "assets/images/homelab/architecture.svg",
+    placeholderLabel: "Infrastructure",
+    links: [],
+    page: "projects/homelab-server.html",
+    featured: false,
+  },
 ];
 
 // ── SKILLS ────────────────────────────────────
