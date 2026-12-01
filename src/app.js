@@ -133,6 +133,7 @@ function renderLab() {
             <p>${esc(p.description)}</p>
             <p class="lab-tags">${p.tags.map(esc).join(", ")}</p>
             ${href ? `<a class="lab-open" href="${href}">Read the build notes</a>` : ""}
+            ${(p.links || []).map((l) => `<a class="lab-open" href="${esc(l.url)}">${esc(l.label)}</a>`).join(" ")}
           </div>
           ${shot}
         </article>`;

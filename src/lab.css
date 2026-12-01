@@ -116,3 +116,4 @@ body.lab-dark .lab-h2 { border-color: var(--ink); }
 @media (max-width: 900px) {
   .lab-theme { position: static; justify-self: start; margin-bottom: -1rem; }
 }
+.lab-open + .lab-open { margin-left: 1.25rem; }

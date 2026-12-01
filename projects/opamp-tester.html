@@ -3,42 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Op-Amp IC Tester | Adam Csapody</title>
-  <link rel="stylesheet" href="../src/styles.css" />
+  <title>Op-Amp IC Tester | Ádám Csapody</title>
+  <meta name="theme-color" content="#f1f2ec" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../src/site.css" />
+  <link rel="stylesheet" href="../src/lab.css" />
   <link rel="stylesheet" href="../src/project.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet" />
 </head>
-<body>
+<body data-world="lab">
+  <script src="../src/detail.js"></script>
 
-  <!-- NAV -->
-  <header class="nav-header">
-    <nav class="nav container">
-      <a href="../" class="nav-logo">csapody<span class="accent">.</span></a>
-      <ul class="nav-links">
-        <li><a href="../#lab">About</a></li>
-        <li><a href="../#lab">Projects</a></li>
-        <li><a href="../#lab">Skills</a></li>
-        <li><a href="../#lab">Contact</a></li>
-      </ul>
-      <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+  <div class="sheet-frame" aria-hidden="true">
+    <div class="ref ref-top"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+    <div class="ref ref-bottom"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+    <div class="ref ref-left"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i></div>
+    <div class="ref ref-right"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i></div>
+  </div>
+
+  <header class="titleblock">
+    <a href="../" class="tb-cell tb-name"><small>Drawn by</small><span>Ádám Csapody</span></a>
+    <nav class="tb-sheets" aria-label="Sheets">
+      <a href="../#lab" class="tb-cell tb-sheet is-active" aria-current="page"><small>Sheet 1</small><span>The Lab</span></a>
+      <a href="../#gallery" class="tb-cell tb-sheet"><small>Sheet 2</small><span>The Gallery</span></a>
+      <a href="../#office" class="tb-cell tb-sheet"><small>Sheet 3</small><span>The Office</span></a>
     </nav>
+    <div class="tb-cell tb-rev"><small>Detail</small><span>U2</span></div>
   </header>
 
   <main class="project-main">
 
     <!-- HERO -->
     <section class="proj-hero">
-      <svg class="hero-wave" viewBox="0 0 1000 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <polyline points="0,40 60,40 60,10 120,10 120,70 180,70 180,10 240,10 240,40 320,40 320,10 380,10 380,70 440,70 440,40 550,40 550,10 610,10 610,70 670,70 670,40 1000,40"
-          fill="none" stroke="rgba(0,212,255,0.1)" stroke-width="1.5" stroke-linejoin="round"/>
-      </svg>
 
       <div class="container">
+        <button class="lab-theme" id="lab-theme" type="button" aria-pressed="false" aria-label="Dark sheet"><span>Light</span><span>Dark</span></button>
         <a href="../#lab" class="back-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><polyline points="15 18 9 12 15 6"/></svg>
-          Back to Projects
+          Back to The Lab
         </a>
 
         <div class="proj-hero-content">
@@ -329,13 +333,10 @@
     <div class="container footer-proj">
       <a href="../#lab" class="back-link">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><polyline points="15 18 9 12 15 6"/></svg>
-        Back to Projects
+        Back to The Lab
       </a>
-      <p>Adam Csapody &mdash; <span id="year"></span></p>
+      <p>© <span id="year"></span> Ádám Csapody</p>
     </div>
   </footer>
-
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  <script src="../src/main.js"></script>
 </body>
 </html>

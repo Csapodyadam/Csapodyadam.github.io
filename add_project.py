@@ -304,9 +304,10 @@ The portfolio lives at: {PORTFOLIO_ROOT}
 Structure:
 - index.html              — main page
 - src/projects.js         — PROJECTS array (card data), SKILLS array, ROLES array
-- src/styles.css          — shared dark EE-themed styles
-- src/project.css         — styles for individual project pages
-- src/main.js             — portfolio JS logic
+- src/site.css + lab.css  — drawing-set shell and The Lab sheet styles
+- src/project.css         — styles for individual project pages (detail sheets)
+- src/detail.js           — light/dark toggle + year for project pages
+- src/app.js              — portfolio JS logic (renders The Lab from PROJECTS)
 - projects/<slug>.html    — individual project pages
 - assets/images/<slug>/   — images for each project
 
