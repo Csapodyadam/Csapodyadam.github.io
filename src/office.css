@@ -59,3 +59,5 @@
   .l-item { grid-template-columns: 1fr; gap: .4rem; }
   .office-caps { grid-template-columns: 1fr; }
 }
+.l-item h3 a { background: linear-gradient(var(--brass), var(--brass)) 0 100% / 100% 1.5px no-repeat; transition: color .25s; }
+.l-item h3 a:hover { color: var(--brass); }

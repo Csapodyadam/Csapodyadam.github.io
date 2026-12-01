@@ -268,9 +268,9 @@ function renderOffice() {
 
   const item = (e) => `
     <li class="l-item">
-      <div class="l-when">${esc(e.period)}</div>
+      <div class="l-when">${esc(e.period)}${e.kind ? `<small>${esc(e.kind)}</small>` : ""}</div>
       <div>
-        <h3>${esc(e.role)}${e.todo ? '<span class="todo-flag">To fill in</span>' : ""}</h3>
+        <h3>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.role)}</a>` : esc(e.role)}${e.todo ? '<span class="todo-flag">To fill in</span>' : ""}</h3>
         <p class="l-org">${esc(e.org)}</p>
         ${e.points?.length ? `<ul class="l-points">${e.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${e.tags?.length ? `<p class="l-tags">${e.tags.map(esc).join(", ")}</p>` : ""}
@@ -278,6 +278,7 @@ function renderOffice() {
     </li>`;
   document.getElementById("office-experience").innerHTML = P.experience.map(item).join("");
   document.getElementById("office-education").innerHTML = P.education.map(item).join("");
+  document.getElementById("office-research").innerHTML = (P.research || []).map(item).join("");
   document.getElementById("office-caps").innerHTML = P.capabilities.map((c) =>
     `<li><b>${esc(c.title)}</b><span>${esc(c.text)}</span></li>`).join("");
 }
