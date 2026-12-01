@@ -51,13 +51,25 @@ const PROJECTS = [
     page: "projects/homelab-server.html",
     featured: false,
   },
+  {
+    title: "RobonAUT Car Mainboard",
+    description:
+      "The mainboard of our autonomous RC car for BME's RobonAUT competition: a 2-layer, 120 × 200 mm carrier for an STM32N6 Nucleo that connects a camera, two line sensors, distance sensors, an encoder, five servos and the motor controller. Includes a 3S LiPo power stage with fuses, reverse-polarity protection and dedicated 8 V, 5 V and 3.3 V rails. Designed in Altium from schematic to Gerbers in 16 days, then sourced and hand-soldered by me.",
+    tags: ["Altium Designer", "STM32", "Power Electronics", "Hardware", "Soldering"],
+    image: "assets/images/robonaut/board-top.jpg",
+    hoverImage: "assets/images/robonaut/board-populated.jpg",
+    placeholderLabel: "PCB Design",
+    links: [],
+    page: "projects/robonaut-mainboard.html",
+    featured: false,
+  },
 ];
 
 // ── SKILLS ────────────────────────────────────
 const SKILLS = [
   {
     category: "Hardware & EDA",
-    items: ["Altium Designer", "LTSpice", "PCB Layout", "Schematic Capture", "Analog Circuits", "Power Electronics"],
+    items: ["Altium Designer", "LTSpice", "PCB Layout", "Schematic Capture", "Analog Circuits", "Power Electronics", "Hand Soldering (SMD & THT)", "Component Sourcing"],
   },
   {
     category: "Programming",

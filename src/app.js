@@ -123,7 +123,9 @@ function renderLab() {
       const title = href ? `<a href="${href}">${esc(p.title)}</a>` : esc(p.title);
       const shot = p.image
         ? (href ? `<a class="lab-shot" href="${href}" tabindex="-1">` : `<div class="lab-shot">`) +
-          `<img src="${esc(p.image)}" alt="" loading="lazy">` + (href ? `</a>` : `</div>`)
+          `<img src="${esc(p.image)}" alt="" loading="lazy">` +
+          (p.hoverImage ? `<img class="lab-shot-alt" src="${esc(p.hoverImage)}" alt="" loading="lazy">` : "") +
+          (href ? `</a>` : `</div>`)
         : `<div></div>`;
       return `
         <article class="lab-proj">

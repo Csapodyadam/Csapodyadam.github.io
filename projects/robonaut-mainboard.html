@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RobonAUT Car Mainboard | Ádám Csapody</title>
+  <meta name="theme-color" content="#f1f2ec" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../src/site.css" />
+  <link rel="stylesheet" href="../src/lab.css" />
+  <link rel="stylesheet" href="../src/project.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet" />
+</head>
+<body data-world="lab">
+  <script src="../src/detail.js"></script>
+
+  <div class="sheet-frame" aria-hidden="true">
+    <div class="ref ref-top"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+    <div class="ref ref-bottom"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+    <div class="ref ref-left"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i></div>
+    <div class="ref ref-right"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i></div>
+  </div>
+
+  <header class="titleblock">
+    <a href="../" class="tb-cell tb-name"><small>Drawn by</small><span>Ádám Csapody</span></a>
+    <nav class="tb-sheets" aria-label="Sheets">
+      <a href="../#lab" class="tb-cell tb-sheet is-active" aria-current="page"><small>Sheet 1</small><span>The Lab</span></a>
+      <a href="../#gallery" class="tb-cell tb-sheet"><small>Sheet 2</small><span>The Gallery</span></a>
+      <a href="../#office" class="tb-cell tb-sheet"><small>Sheet 3</small><span>The Office</span></a>
+    </nav>
+    <div class="tb-cell tb-rev"><small>Detail</small><span>U5</span></div>
+  </header>
+
+  <main class="project-main">
+
+    <!-- HERO -->
+    <section class="proj-hero">
+      <div class="container">
+        <button class="lab-theme" id="lab-theme" type="button" aria-pressed="false" aria-label="Dark sheet"><span>Light</span><span>Dark</span></button>
+        <a href="../#lab" class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to The Lab
+        </a>
+
+        <div class="proj-hero-content">
+          <div class="proj-tags-row">
+            <span class="tag">Altium Designer</span>
+            <span class="tag">STM32</span>
+            <span class="tag">Power Electronics</span>
+            <span class="tag">Hardware</span>
+            <span class="tag">Soldering</span>
+          </div>
+          <h1 class="proj-title">RobonAUT Car Mainboard</h1>
+          <p class="proj-subtitle">
+            The main circuit board of an autonomous RC car built by our team, Három Fázis, for
+            RobonAUT, BME's autonomous model car competition. It carries an STM32N6 Nucleo and
+            ties together the camera, two line sensors, distance sensors, encoder, servos,
+            motor controller and lights, all powered from a single 3S LiPo. I did the hardware
+            end to end: schematic, layout and manufacturing files, then ordering every part and
+            soldering the whole board by hand.
+          </p>
+
+          <div class="proj-meta-row">
+            <div class="proj-meta-item">
+              <span class="proj-meta-label">EDA</span>
+              <span class="proj-meta-value">Altium Designer</span>
+            </div>
+            <div class="proj-meta-item">
+              <span class="proj-meta-label">Board</span>
+              <span class="proj-meta-value">2-layer, 120 &times; 200 mm</span>
+            </div>
+            <div class="proj-meta-item">
+              <span class="proj-meta-label">Controller</span>
+              <span class="proj-meta-value">NUCLEO-N657X0-Q (STM32N6)</span>
+            </div>
+            <div class="proj-meta-item">
+              <span class="proj-meta-label">Timeline</span>
+              <span class="proj-meta-value">Schematic to Gerbers in 16 days</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="proj-section" id="overview">
+      <div class="container proj-section-grid">
+        <div class="proj-section-label">
+          <span class="section-number">01</span>
+          <span class="section-name">Overview</span>
+        </div>
+        <div class="proj-section-body">
+          <h2>What is it?</h2>
+          <p>
+            In RobonAUT, student teams build a model car that drives a course on its own. The
+            mainboard is the car's nervous system: every sensor reports to it, every actuator is
+            driven from it, and it turns one battery into the four supply rails the rest of the car needs.
+          </p>
+          <p>
+            Rather than designing the microcontroller circuit from scratch, the board is a
+            <strong>carrier</strong> for an STM32N6 Nucleo development board, which plugs in on its
+            four header strips. That keeps the high-speed microcontroller circuitry on a proven board
+            and lets the carrier focus on power, connectors and signal routing. The STM32N6 brings
+            a camera interface and an on-chip neural accelerator for image processing.
+          </p>
+
+          <figure class="sim-figure" style="margin-top:1.5rem;">
+            <div class="img-frame img-frame-wide img-swap" tabindex="0" aria-label="Board render: hover or tap to show it populated">
+              <img class="img-swap-alt" src="../assets/images/robonaut/board-populated.jpg"
+                   alt="The same board populated: the Nucleo plugged in at the centre, connector housings, electrolytic capacitors, fuse holders, DIP switch and buttons in place"
+                   loading="lazy" />
+              <img src="../assets/images/robonaut/board-top.jpg"
+                   alt="Top view of the RobonAUT mainboard rendered from its Gerber files: the Nucleo footprint in the centre, servo, sensor and camera connectors along the top edge, power input and regulators on the left, line sensor connectors on the right"
+                   loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>Top side, rendered from the manufacturing Gerbers. Hover or tap to populate it</strong>
+              with the parts drawn at their real positions from the PCB file. The Nucleo's
+              footprint fills the centre (CN15/CN16 and CN3/CN2). Servo, encoder, distance-sensor
+              and camera connectors line the top edge; power entry, fuses and regulators sit on the
+              left; the two line-sensor ribbon connectors are on the right. Every connector is
+              labelled on the silkscreen.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="proj-section proj-section-alt" id="architecture">
+      <div class="container proj-section-grid">
+        <div class="proj-section-label">
+          <span class="section-number">02</span>
+          <span class="section-name">Architecture</span>
+        </div>
+        <div class="proj-section-body">
+          <h2>Sensing, control, actuation</h2>
+          <p>
+            The schematic is hierarchical: a top sheet with one block per subsystem (power,
+            Nucleo, camera, line sensors, sensors, servos, I/O, ESP32), connected through signal
+            harnesses so that each bus is a single wire on the top level.
+          </p>
+
+          <figure class="sim-figure" style="margin-top:1.5rem;">
+            <div class="img-frame img-frame-wide">
+              <img src="../assets/images/robonaut/system.svg"
+                   alt="System block diagram: inputs on the right (camera, two line sensors, three distance sensors, wheel encoder, radio receiver, ESP32), the Nucleo in the centre, outputs on the left (steering servo, four servos, motor controller, lights, user I/O), and the power chain along the bottom (3S LiPo, protection, 8 V, 5 V, 3.3 V and 11.1 V rails)"
+                   loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>System block diagram.</strong> Inputs on the right, outputs on the left,
+              power along the bottom. The red tag on each output shows which rail feeds it.
+            </figcaption>
+          </figure>
+
+          <div class="feature-grid">
+            <div class="feature-card">
+              <span class="feature-icon">&#9654;</span>
+              <div>
+                <strong>Camera</strong>
+                <p>An OV2640 module on an 8-bit parallel bus with pixel clock and sync lines, configured over I&sup2;C.</p>
+              </div>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">&#9654;</span>
+              <div>
+                <strong>Two line sensors</strong>
+                <p>Front and rear sensor boards on 20-pin ribbon cables, each on its own SPI bus, with four ADC chip-selects and latch/enable lines for the LED and IR drivers.</p>
+              </div>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">&#9654;</span>
+              <div>
+                <strong>Distance and speed</strong>
+                <p>One long-range and two short-range analog distance sensors, plus a quadrature wheel encoder on a timer input.</p>
+              </div>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">&#9654;</span>
+              <div>
+                <strong>Actuators</strong>
+                <p>A steering servo, four auxiliary servos and a motor controller (two PWM channels and an enable line), plus a radio receiver input.</p>
+              </div>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">&#9654;</span>
+              <div>
+                <strong>Lights and user I/O</strong>
+                <p>RGB underglow switched by three low-side NMOS transistors, left and right indicators, four status LEDs, two buttons and a 4-way DIP switch.</p>
+              </div>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">&#9654;</span>
+              <div>
+                <strong>ESP32 link</strong>
+                <p>A UART header for an ESP32 module, leaving room for a wireless connection to the car.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POWER -->
+    <section class="proj-section" id="power">
+      <div class="container proj-section-grid">
+        <div class="proj-section-label">
+          <span class="section-number">03</span>
+          <span class="section-name">Power</span>
+        </div>
+        <div class="proj-section-body">
+          <h2>One battery, four rails</h2>
+          <p>
+            A 3S LiPo (11.1 V nominal) enters through an XT60 connector, passes two 5&times;20 mm
+            fuses and a P-channel MOSFET for reverse-polarity protection (its gate clamped by a
+            Zener diode), then an external power switch. From there it splits into four rails:
+          </p>
+
+          <div class="mode-cards">
+            <div class="mode-card">
+              <div class="mode-card-header">
+                <span class="mode-badge mode-single">8 V</span>
+                <code class="mode-voltage">ST1S40 buck, 3 A</code>
+              </div>
+              <p>
+                A dedicated rail for the steering servo, so its stall current cannot pull down the
+                logic supply. A 1000 &micro;F capacitor at the connector covers the servo's current peaks.
+              </p>
+            </div>
+            <div class="mode-card">
+              <div class="mode-card-header">
+                <span class="mode-badge mode-dual">5 V</span>
+                <code class="mode-voltage">LM2576 buck, 3 A</code>
+              </div>
+              <p>
+                Feeds the sensors, the four auxiliary servos and the ESP32. Each servo connector has
+                its own 470 &micro;F reservoir capacitor.
+              </p>
+            </div>
+            <div class="mode-card">
+              <div class="mode-card-header">
+                <span class="mode-badge mode-single">3.3 V</span>
+                <code class="mode-voltage">OKI-78SR module</code>
+              </div>
+              <p>A drop-in switching regulator module for the camera and the button and DIP pull-ups.</p>
+            </div>
+            <div class="mode-card">
+              <div class="mode-card-header">
+                <span class="mode-badge mode-dual">11.1 V</span>
+                <code class="mode-voltage">direct</code>
+              </div>
+              <p>
+                The raw battery goes straight to the motor controller and the underglow, through
+                large high-current holes and wide copper instead of thin traces.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYOUT -->
+    <section class="proj-section proj-section-alt" id="layout">
+      <div class="container proj-section-grid">
+        <div class="proj-section-label">
+          <span class="section-number">04</span>
+          <span class="section-name">Layout</span>
+        </div>
+        <div class="proj-section-body">
+          <h2>From layout to a working board</h2>
+          <ul class="v2-list">
+            <li>
+              <span class="v2-bullet">&#9670;</span>
+              <div>
+                <strong>Two layers, ground poured</strong>
+                <p>Copper pours on both layers, 0.15 mm minimum track width and clearance, 0.2 mm preferred, and the camera and SPI buses routed as grouped parallel tracks.</p>
+              </div>
+            </li>
+            <li>
+              <span class="v2-bullet">&#9670;</span>
+              <div>
+                <strong>Connectors where the cables go</strong>
+                <p>Servo and sensor headers line the board edges, and every one is labelled on the silkscreen, so wiring the car needs no documentation.</p>
+              </div>
+            </li>
+            <li>
+              <span class="v2-bullet">&#9670;</span>
+              <div>
+                <strong>Made to be debugged</strong>
+                <p>Test points on every rail (3.3 V, 5 V, 8 V, 11.1 V) and four status LEDs, so a bring-up can start with a multimeter.</p>
+              </div>
+            </li>
+            <li>
+              <span class="v2-bullet">&#9670;</span>
+              <div>
+                <strong>Manufacturing package</strong>
+                <p>Gerbers, NC drill files and a BOM, generated from an Altium OutJob so a revision can be re-released in one step.</p>
+              </div>
+            </li>
+            <li>
+              <span class="v2-bullet">&#9670;</span>
+              <div>
+                <strong>Sourcing</strong>
+                <p>I turned the BOM into orders myself, picking a concrete part number for every line and buying everything from Farnell and Hestore.</p>
+              </div>
+            </li>
+            <li>
+              <span class="v2-bullet">&#9670;</span>
+              <div>
+                <strong>Hand assembly</strong>
+                <p>I soldered the whole board by hand, on both sides: 0805 resistors, capacitors and LEDs, SOT-223 MOSFETs, the switching regulators and their inductors on the underside, and all through-hole connectors, fuse holders and headers.
+              </div>
+            </li>
+            <li>
+              <span class="v2-bullet">&#9670;</span>
+              <div>
+                <strong>Mechanical parts</strong>
+                <p>After the board, I modelled 3D-printed parts for the car: a holder that mounts the PCB to the chassis, a suspension part and an encoder bracket.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-proj">
+      <a href="../#lab" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to The Lab
+      </a>
+      <p>© <span id="year"></span> Ádám Csapody</p>
+    </div>
+  </footer>
+</body>
+</html>

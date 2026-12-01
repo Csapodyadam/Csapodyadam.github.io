@@ -117,6 +117,12 @@ code {
 .sim-figure { display: flex; flex-direction: column; gap: .7rem; }
 .img-frame { background: #fff; border: 1px solid var(--rule); overflow: hidden; }
 .img-frame img { width: 100%; display: block; }
+/* hover / tap to swap to a second image */
+.img-swap { position: relative; cursor: pointer; }
+.img-swap .img-swap-alt { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease; }
+.img-swap:hover .img-swap-alt, .img-swap:focus .img-swap-alt { opacity: 1; }
+.img-swap:focus { outline: 2px solid var(--red, currentColor); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .img-swap .img-swap-alt, .lab-shot .lab-shot-alt { transition: none; } }
 body.lab-dark .img-frame { background: #fff; }
 figcaption { font-size: .85rem; color: var(--muted); line-height: 1.6; }
 figcaption strong { color: var(--ink); }
