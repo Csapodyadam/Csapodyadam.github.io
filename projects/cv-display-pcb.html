@@ -51,7 +51,7 @@
             <span class="tag">ESP32</span>
             <span class="tag">C++</span>
             <span class="tag">Hardware</span>
-            <span class="proj-version">V2</span>
+            <span class="proj-version">V2 &middot; FW V3</span>
           </div>
           <h1 class="proj-title">CV Display PCB</h1>
           <p class="proj-subtitle">
@@ -123,7 +123,7 @@
               <span class="feature-icon">&#9654;</span>
               <div>
                 <strong>QR code display</strong>
-                <p>A 128&times;128 monochrome QR linking to the online portfolio is drawn from PROGMEM &mdash; scan it with any phone to keep the conversation going.</p>
+                <p>A 29&times;29-module QR code linking to this portfolio is drawn from PROGMEM &mdash; scan it with any phone to keep the conversation going.</p>
               </div>
             </div>
             <div class="feature-card">
@@ -272,9 +272,10 @@
           </p>
           <p>
             The ST7735 over SPI is slow enough that a naive full-redraw every frame causes visible
-            flicker. The firmware uses an <strong>incremental rendering</strong> pattern instead:
+            flicker. The V2 firmware uses an <strong>incremental rendering</strong> pattern instead:
             each mode draws its static chrome once on entry, then per-frame loops only repaint the
-            pixels that have changed.
+            pixels that have changed. V3 replaces this with a full off-screen frame buffer
+            (see <a href="#interface">Interface</a>).
           </p>
 
           <div class="feature-grid">
@@ -324,11 +325,179 @@
       </div>
     </section>
 
-    <!-- WI-FI CV EDITOR -->
-    <section class="proj-section proj-section-alt" id="editor">
+    <!-- INTERFACE (V3) -->
+    <section class="proj-section proj-section-alt" id="interface">
       <div class="container proj-section-grid">
         <div class="proj-section-label">
           <span class="section-number">04</span>
+          <span class="section-name">Interface</span>
+        </div>
+        <div class="proj-section-body">
+          <h2>V3 interface: the screens match this site</h2>
+          <p>
+            The gadget is usually handed to a recruiter for about thirty seconds, so the V3 firmware
+            redesigns every screen to look like a finished product. The screens use this site&rsquo;s
+            dark Lab palette, show my name first, and point to the portfolio. Nothing was removed: all
+            modes, pins and the plain-text CV format are unchanged from V2.
+          </p>
+          <p>
+            Each frame is drawn into a 160&times;128 off-screen canvas (<code>GFXcanvas16</code>,
+            40&nbsp;KB) and pushed to the display in one go over hardware SPI. This replaces V2&rsquo;s
+            partial redraws, so there is no flicker even when the whole screen changes. Headings and
+            menu items use FreeSans fonts and dense text uses the built-in 5&times;7 font. The footer
+            shows the buttons as symbols: <code>&#8597;</code>&nbsp;next / zero,
+            <code>&#10003;</code>&nbsp;open / next page / fire, <code>&#9776;</code>&nbsp;back.
+          </p>
+
+          <div class="screen-grid">
+            <figure class="screen-fig">
+              <svg class="screen" viewBox="0 0 160 128" role="img" aria-label="Main menu with CV selected in a coral highlight bar">
+                <rect width="160" height="128" fill="#15181c"/>
+                <text x="4" y="10" font-size="8" fill="#8e978f">ADAM CSAPODY</text>
+                <text x="156" y="10" font-size="8" fill="#e2614f" text-anchor="end">MENU</text>
+                <rect y="14" width="160" height="1" fill="#e2614f"/>
+                <g font-size="8">
+                  <rect x="3" y="19" width="154" height="17" rx="3" fill="#e2614f"/>
+                  <circle cx="12" cy="27.5" r="4" fill="none" stroke="#15181c" stroke-width="1.2"/><circle cx="12" cy="27.5" r="1.3" fill="#15181c"/>
+                  <text x="22" y="30.5" fill="#15181c" font-weight="bold">CV</text>
+                  <text x="152" y="30.5" fill="#15181c" text-anchor="end">&gt;</text>
+                  <rect x="8.5" y="41" width="7" height="7" fill="none" stroke="#8e978f"/><rect x="10" y="42.5" width="2" height="2" fill="#8e978f"/>
+                  <text x="22" y="48" fill="#e4e7e1">Portfolio QR</text>
+                  <line x1="7" y1="62" x2="17" y2="62" stroke="#8e978f"/><circle cx="12" cy="62" r="2" fill="none" stroke="#8e978f"/>
+                  <text x="22" y="65" fill="#e4e7e1">Spirit level</text>
+                  <circle cx="10" cy="80" r="1.6" fill="#8e978f"/><line x1="12" y1="80" x2="17" y2="80" stroke="#8e978f"/>
+                  <text x="22" y="83" fill="#e4e7e1">Laser</text>
+                  <path d="M7 97 q5 -5 10 0 M9 99 q3 -3 6 0" fill="none" stroke="#8e978f"/><circle cx="12" cy="101" r="0.9" fill="#8e978f"/>
+                  <text x="22" y="101" fill="#e4e7e1">Edit CV (Wi-Fi)</text>
+                </g>
+                <rect y="114" width="160" height="1" fill="#2d343c"/>
+                <text x="4" y="124" font-size="7" fill="#8e978f">&#8597; next   &#10003; open</text>
+              </svg>
+              <figcaption><strong>Menu.</strong> All five modes in one list. The selected mode sits in a filled coral bar with a small icon.</figcaption>
+            </figure>
+
+            <figure class="screen-fig">
+              <svg class="screen" viewBox="0 0 160 128" role="img" aria-label="Splash screen with name, title and site address">
+                <rect width="160" height="128" fill="#15181c"/>
+                <rect x="12" y="34" width="3" height="40" fill="#e2614f"/>
+                <text x="22" y="48" font-size="14" fill="#e4e7e1" font-weight="bold">Adam</text>
+                <text x="22" y="66" font-size="14" fill="#e4e7e1" font-weight="bold">Csapody</text>
+                <text x="22" y="82" font-size="7" fill="#8e978f">Electrical design engineer</text>
+                <text x="80" y="118" font-size="7" fill="#e2614f" text-anchor="middle">portfolio.csapodya.hu</text>
+              </svg>
+              <figcaption><strong>Splash.</strong> Shown for two seconds at power-on, with my name first. Any button skips it.</figcaption>
+            </figure>
+
+            <figure class="screen-fig">
+              <svg class="screen" viewBox="0 0 160 128" role="img" aria-label="CV page with coral headings, blue bullets and right-aligned years">
+                <rect width="160" height="128" fill="#15181c"/>
+                <text x="4" y="10" font-size="8" fill="#8e978f">CV</text>
+                <text x="156" y="10" font-size="8" fill="#e2614f" text-anchor="end">2/3</text>
+                <rect y="14" width="160" height="1" fill="#e2614f"/>
+                <g font-size="7.5">
+                  <text x="4" y="27" fill="#e2614f" font-weight="bold">EXPERIENCE</text>
+                  <text x="4" y="37.5" fill="#e4e7e1">Intern, EFILabs</text><text x="156" y="37.5" fill="#8e978f" text-anchor="end">2022</text>
+                  <text x="4" y="47.5" fill="#e4e7e1">Research assistant,</text>
+                  <text x="4" y="56.5" fill="#e4e7e1">BME ETT</text><text x="156" y="56.5" fill="#8e978f" text-anchor="end">2024</text>
+                  <text x="4" y="72" fill="#e2614f" font-weight="bold">PROJECTS</text>
+                  <circle cx="7" cy="80" r="1.3" fill="#8aa8ff"/><text x="12" y="82.5" fill="#e4e7e1">Arduino IOT projects</text>
+                  <circle cx="7" cy="90" r="1.3" fill="#8aa8ff"/><text x="12" y="92.5" fill="#e4e7e1">Self designed circuits</text>
+                </g>
+                <rect y="114" width="160" height="1" fill="#2d343c"/>
+                <text x="4" y="124" font-size="7" fill="#8e978f">&#10003; next page   &#9776; back</text>
+              </svg>
+              <figcaption><strong>CV page.</strong> It's still stored and edited as plain text. A line ending in a colon becomes a coral heading, <code>- </code> becomes a blue bullet, and a trailing year is right-aligned.</figcaption>
+            </figure>
+
+            <figure class="screen-fig">
+              <svg class="screen" viewBox="0 0 160 128" role="img" aria-label="Spirit level with green bubble centred and roll and pitch readouts">
+                <rect width="160" height="128" fill="#15181c"/>
+                <text x="4" y="10" font-size="8" fill="#8e978f">SPIRIT LEVEL</text>
+                <rect y="14" width="160" height="1" fill="#e2614f"/>
+                <circle cx="58" cy="64" r="40" fill="none" stroke="#2d343c"/>
+                <circle cx="58" cy="64" r="22" fill="none" stroke="#2d343c"/>
+                <circle cx="58" cy="64" r="6" fill="none" stroke="#4cbf7a"/>
+                <line x1="18" y1="64" x2="98" y2="64" stroke="#2d343c"/><line x1="58" y1="24" x2="58" y2="104" stroke="#2d343c"/>
+                <circle cx="61" cy="62" r="5" fill="#4cbf7a"/>
+                <g font-size="7">
+                  <rect x="108" y="28" width="48" height="30" rx="3" fill="none" stroke="#2d343c"/>
+                  <text x="113" y="38" fill="#8e978f">ROLL</text>
+                  <text x="113" y="53" font-size="12" fill="#e4e7e1" font-weight="bold">0.6&#176;</text>
+                  <rect x="108" y="64" width="48" height="30" rx="3" fill="none" stroke="#2d343c"/>
+                  <text x="113" y="74" fill="#8e978f">PITCH</text>
+                  <text x="113" y="89" font-size="12" fill="#e4e7e1" font-weight="bold">0.4&#176;</text>
+                  <text x="132" y="106" fill="#4cbf7a" text-anchor="middle" font-weight="bold">LEVEL</text>
+                </g>
+                <rect y="114" width="160" height="1" fill="#2d343c"/>
+                <text x="4" y="124" font-size="7" fill="#8e978f">&#8597; zero   &#10003; reset   &#9776; back</text>
+              </svg>
+              <figcaption><strong>Spirit level.</strong> Styled as an instrument panel. The bubble is coral when tilted, amber within about 3&deg; and green within about 1&deg;. It redraws at around 30&nbsp;fps.</figcaption>
+            </figure>
+
+            <figure class="screen-fig">
+              <svg class="screen" viewBox="0 0 160 128" role="img" aria-label="Laser screen showing FIRING on a coral panel">
+                <rect width="160" height="128" fill="#15181c"/>
+                <text x="4" y="10" font-size="8" fill="#8e978f">LASER</text>
+                <rect y="14" width="160" height="1" fill="#e2614f"/>
+                <rect x="14" y="26" width="132" height="62" rx="5" fill="#e2614f"/>
+                <circle cx="80" cy="47" r="9" fill="none" stroke="#15181c" stroke-width="2"/><circle cx="80" cy="47" r="3" fill="#15181c"/>
+                <text x="80" y="78" font-size="13" fill="#15181c" text-anchor="middle" font-weight="bold">FIRING</text>
+                <text x="80" y="102" font-size="7" fill="#8e978f" text-anchor="middle">Never point at eyes</text>
+                <rect y="114" width="160" height="1" fill="#2d343c"/>
+                <text x="4" y="124" font-size="7" fill="#8e978f">hold &#10003; to fire   &#9776; back</text>
+              </svg>
+              <figcaption><strong>Laser.</strong> The coral panel is shown only while the button is held. When idle, the panel is a grey outline that reads &ldquo;READY&rdquo;.</figcaption>
+            </figure>
+
+            <figure class="screen-fig">
+              <svg class="screen" viewBox="0 0 160 128" role="img" aria-label="Portfolio QR code with the text Scan for my portfolio">
+                <rect width="160" height="128" fill="#15181c"/>
+                <rect x="4" y="4" width="104" height="104" rx="3" fill="#fff"/>
+                <path transform="translate(12 12) scale(3)" fill="#15181c" shape-rendering="crispEdges" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM2 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM23 11h1v1h-1zM28 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM17 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM26 18h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1z"/>
+                <g font-size="8">
+                  <text x="114" y="30" fill="#e2614f" font-weight="bold">SCAN</text>
+                  <text x="114" y="44" fill="#e4e7e1">for my</text>
+                  <text x="114" y="54" fill="#e4e7e1">portfolio</text>
+                  <rect x="114" y="62" width="20" height="1" fill="#e2614f"/>
+                  <text x="114" y="76" font-size="6.5" fill="#8e978f">portfolio.</text>
+                  <text x="114" y="85" font-size="6.5" fill="#8e978f">csapodya.hu</text>
+                </g>
+                <text x="4" y="122" font-size="7" fill="#8e978f">&#9776; back</text>
+              </svg>
+              <figcaption><strong>Portfolio QR.</strong> This is the QR bitmap the firmware stores in flash (version&nbsp;3, ECC&nbsp;M), so you can scan it right here. It's drawn black on white with a quiet zone so any phone can read it.</figcaption>
+            </figure>
+
+            <figure class="screen-fig">
+              <svg class="screen" viewBox="0 0 160 128" role="img" aria-label="Edit CV screen with three numbered steps: Wi-Fi name, a hidden password and address">
+                <rect width="160" height="128" fill="#15181c"/>
+                <text x="4" y="10" font-size="8" fill="#8e978f">EDIT CV</text>
+                <circle cx="150" cy="9" r="2.5" fill="#4cbf7a"/>
+                <rect y="14" width="160" height="1" fill="#e2614f"/>
+                <g font-size="7">
+                  <text x="4" y="27" fill="#8e978f">1  JOIN WI-FI</text>
+                  <rect x="4" y="31" width="152" height="14" rx="2" fill="#1f242a"/><text x="9" y="41" fill="#e4e7e1">ESP32_CV_Edit</text>
+                  <text x="4" y="57" fill="#8e978f">2  PASSWORD</text>
+                  <defs><filter id="pw-blur" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+                  <rect x="4" y="61" width="152" height="14" rx="2" fill="#1f242a"/><text x="9" y="71" fill="#e4e7e1" filter="url(#pw-blur)">Xk7qP2wM</text>
+                  <text x="4" y="87" fill="#8e978f">3  OPEN</text>
+                  <rect x="4" y="91" width="152" height="14" rx="2" fill="#1f242a"/><text x="9" y="101" fill="#8aa8ff">http://192.168.4.1</text>
+                </g>
+                <rect y="114" width="160" height="1" fill="#2d343c"/>
+                <text x="4" y="124" font-size="7" fill="#8e978f">&#9776; back (Wi-Fi off)</text>
+              </svg>
+              <figcaption><strong>Edit CV.</strong> Three numbered steps for joining the hotspot. The green dot means Wi-Fi is on, and going back turns the hotspot and web server off.</figcaption>
+            </figure>
+          </div>
+          <p class="screen-note">Screens are drawn at 2&times; scale from the V3 design, in the exact display colours.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WI-FI CV EDITOR -->
+    <section class="proj-section" id="editor">
+      <div class="container proj-section-grid">
+        <div class="proj-section-label">
+          <span class="section-number">05</span>
           <span class="section-name">Wi-Fi CV Editor</span>
         </div>
         <div class="proj-section-body">
@@ -345,7 +514,7 @@
           <div class="usage-steps">
             <h3>The flow</h3>
             <ol class="steps-list">
-              <li><span class="step-num">1</span> Select <code>Edit CV</code> from the on-board menu. The firmware brings up an open AP named <code>ESP32_CV_Edit</code>.</li>
+              <li><span class="step-num">1</span> Select <code>Edit CV</code> from the on-board menu. The firmware brings up a WPA2 access point named <code>ESP32_CV_Edit</code>; the screen shows the network name, password and address.</li>
               <li><span class="step-num">2</span> Join the AP from any phone or laptop and visit <code>192.168.4.1</code> in a browser.</li>
               <li><span class="step-num">3</span> The ESP32&rsquo;s embedded HTTP server serves a <code>&lt;textarea&gt;</code> pre-filled with the current CV text.</li>
               <li><span class="step-num">4</span> Edit, hit <strong>Save</strong>. The handler normalizes CRLF&nbsp;&rarr;&nbsp;LF (so the <code>\n\n</code> page-break detection keeps working with browser submissions) and writes to NVS.</li>
@@ -364,10 +533,10 @@
     </section>
 
     <!-- WHAT'S NEXT -->
-    <section class="proj-section" id="next">
+    <section class="proj-section proj-section-alt" id="next">
       <div class="container proj-section-grid">
         <div class="proj-section-label">
-          <span class="section-number">05</span>
+          <span class="section-number">06</span>
           <span class="section-name">What&rsquo;s Next</span>
         </div>
         <div class="proj-section-body">
