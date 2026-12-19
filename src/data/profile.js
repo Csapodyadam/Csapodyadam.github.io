@@ -12,7 +12,7 @@ const PROFILE = {
 
   // Put your CV PDF in assets/ and set the path here, e.g. "assets/Adam_Csapody_CV.pdf"
   cvFile: "",
-  email: "csapody10@gmail.com",
+  email: "career@csapodya.hu",
   linkedin: "https://www.linkedin.com/in/ádám-csapody-a98938210",
 
   // Rows on the index card next to the headline
